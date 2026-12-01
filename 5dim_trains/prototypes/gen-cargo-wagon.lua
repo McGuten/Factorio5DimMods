@@ -15,8 +15,10 @@ local RecipeTemplates = require("__5dim_core__.lib.recipe-templates")
 
 local baseSpeed = 1.5
 local baseCargo = 40
-local baseWeight = 2000
+local baseWeight = 1000
 local baseTechCount = 100
+-- Vanilla wagons keep their own health; 5Dim tiers have always used a flat value.
+local tieredHealth = 1000
 
 local cargoWagonSpaceAgeMaterials = {
     [5] = { name = "calcite", amount = 20, category = "metallurgy" },
@@ -248,6 +250,7 @@ for tier = 1, 10 do
         maxSpeed = speed,
         cargo = cargo,
         weight = weight,
+        health = (not config.isVanilla) and tieredHealth or nil,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,

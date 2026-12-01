@@ -1,4 +1,17 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-01
+  Changes:
+    - Vanilla cargo and fluid wagons are no longer modified: they keep their
+      original weight, health and fluid capacity.
+    - Fluid wagons hold twice as much fluid on every 5Dim tier, so each tier
+      carries more than the previous one.
+    - 5Dim wagons are half as heavy, so trains accelerate faster.
+  Bugfixes:
+    - Higher tier locomotives and wagons now brake as quickly as vanilla ones.
+      Before, automatic trains started braking so far from the station that
+      they never reached their top speed.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-07-06
   Major Features:

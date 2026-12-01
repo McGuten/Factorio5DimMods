@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.5
+Date: 2026-12-01
+  Bugfixes:
+    - Higher tier nuclear reactors can now heat up beyond 1000°C, matching the
+      heat pipes and heat exchangers of the same tier.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-11-10
   Bugfixes:

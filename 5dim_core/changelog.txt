@@ -4,6 +4,8 @@ Date: 2026-12-01
   Bugfixes:
     - Higher tier nuclear reactors can now heat up beyond 1000°C, matching the
       heat pipes and heat exchangers of the same tier.
+    - Higher tier locomotives and wagons brake as quickly as vanilla ones, so
+      trains can reach their top speed between stations.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.4
 Date: 2026-11-10

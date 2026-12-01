@@ -1,4 +1,5 @@
 local RepairSpeedScaling = require("__5dim_core__.lib.repair-speed-scaling")
+local Braking = require("__5dim_core__.lib.trains.braking")
 
 function genLocomotives(inputs)
     -- Copy electric furnace
@@ -33,10 +34,12 @@ function genLocomotives(inputs)
     -- entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.max_speed = inputs.maxSpeed or 1.2
-    entity.max_power = (inputs.maxPower .. "kW") or (600 .. "kW")
-    entity.weight = inputs.weight or 2000
-    entity.max_health = inputs.health or 1000
+    local vanilla = data.raw["locomotive"]["locomotive"]
+    entity.max_speed = inputs.maxSpeed or entity.max_speed
+    if inputs.maxPower then entity.max_power = inputs.maxPower .. "kW" end
+    entity.weight = inputs.weight or entity.weight
+    entity.max_health = inputs.health or entity.max_health
+    if inputs.new then Braking.scaleBrakingForce(vanilla, entity) end
     entity.repair_speed_modifier = inputs.repairSpeedModifier or RepairSpeedScaling.conservative(inputs.repairBaseHealth or 1000, entity.max_health)
     entity.fast_replaceable_group = "locomotive"
     if mods["Krastorio2"] then

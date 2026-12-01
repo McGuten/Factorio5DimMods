@@ -1,3 +1,5 @@
+local Braking = require("__5dim_core__.lib.trains.braking")
+
 function genCargoWagons(inputs)
     -- Copy electric furnace
     local item = table.deepcopy(data.raw["item-with-entity-data"]["cargo-wagon"])
@@ -31,10 +33,12 @@ function genCargoWagons(inputs)
     -- entity.next_upgrade = inputs.nextUpdate or nil
     entity.icon = item.icon
     entity.minable.result = item.name
-    entity.max_speed = inputs.maxSpeed or 1.5
-    entity.inventory_size = inputs.cargo or 40
-    entity.weight = inputs.weight or 2000
-    entity.max_health = inputs.health or 1000
+    local vanilla = data.raw["cargo-wagon"]["cargo-wagon"]
+    entity.max_speed = inputs.maxSpeed or entity.max_speed
+    entity.inventory_size = inputs.cargo or entity.inventory_size
+    entity.weight = inputs.weight or entity.weight
+    entity.max_health = inputs.health or entity.max_health
+    if inputs.new then Braking.scaleBrakingForce(vanilla, entity) end
     entity.fast_replaceable_group = "cargo-wagon"
 
     data:extend({entity, recipe, item})

@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-01
+  Bugfixes:
+    - Nuclear reactors were stuck at 1000°C on every tier while heat pipes and
+      heat exchangers kept going up. Each reactor tier now raises its maximum
+      temperature by 100°C, up to 1900°C on tier 10.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-08-05
   Bugfixes:

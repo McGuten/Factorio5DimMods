@@ -17,6 +17,7 @@ local baseCraftingSpeed = 1
 local baseModuleSlots = 2
 local baseEnergy = 40
 local baseEmissions = 10
+local baseMaxTemperature = 1000  -- Scales UP like heat exchangers (pipes always carry more)
 local baseTechCount = 300
 
 local nuclearReactorSpaceAgeMaterials = {
@@ -216,6 +217,8 @@ for tier = 1, 10 do
     local energyFactor = 1.35
     local energy = math.floor(baseEnergy * (energyFactor ^ (tier - 1)))
     local emissions = CostCalculator.scalePollution(baseEmissions, baseCraftingSpeed, craftingSpeed)
+    -- Temperature scales UP with tier, same as heat exchangers
+    local maxTemperature = baseMaxTemperature + (tier - 1) * 100
     
     -- Module slots: base + 1 every 2 tiers
     local moduleSlots = baseModuleSlots + math.floor((tier - 1) / 2)
@@ -264,6 +267,7 @@ for tier = 1, 10 do
         craftingSpeed = craftingSpeed,
         moduleSlots = moduleSlots,
         energyUsage = energy,
+        maxTemperature = maxTemperature,
         new = not config.isVanilla,
         order = config.order,
         ingredients = ingredients,

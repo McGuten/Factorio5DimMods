@@ -8,6 +8,8 @@ data:extend({
         categories = { "organic" },
         enabled = false,
         energy_required = 1,
+        -- Spoilage keeps its vanilla recycling (back to spoilage), not yumako/jellynut.
+        auto_recycle = false,
         ingredients = {
             { type = "item", name = "yumako", amount = 1 },
             { type = "item", name = "jellynut", amount = 1 }

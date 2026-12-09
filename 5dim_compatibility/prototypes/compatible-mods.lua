@@ -127,11 +127,58 @@ if mods["boblogistics"] and mods["5dim_transport"] and mods["space-age"] then
         end
     end
 end
+-- 5Dim y Bob's usan los mismos nombres para algunas tecnologias por tier. La que
+-- carga despues sustituye a la otra y las recetas que desbloqueaba la perdida
+-- se quedan sin forma de investigarse. Cada receta huerfana vuelve a la
+-- tecnologia que sobrevive con ese nombre.
+local function unlocked_recipes()
+    local unlocked = {}
+    for _, tech in pairs(data.raw.technology) do
+        for _, effect in pairs(tech.effects or {}) do
+            if effect.type == "unlock-recipe" then
+                unlocked[effect.recipe] = true
+            end
+        end
+    end
+    return unlocked
+end
+
+local function restore_orphan_unlocks(shared)
+    local unlocked = unlocked_recipes()
+    for techName, recipeNames in pairs(shared) do
+        local tech = data.raw.technology[techName]
+        if tech then
+            for _, recipeName in ipairs(recipeNames) do
+                local recipe = data.raw.recipe[recipeName]
+                if recipe and recipe.enabled == false and not unlocked[recipeName] then
+                    tech.effects = tech.effects or {}
+                    table.insert(tech.effects, { type = "unlock-recipe", recipe = recipeName })
+                    unlocked[recipeName] = true
+                end
+            end
+        end
+    end
+end
+
+-- Las recetas que no existan (mod no instalado) se ignoran.
+if mods["boblibrary"] then
+    restore_orphan_unlocks({
+        ["automation-4"] = { "5d-assembling-machine-04" },
+        ["automation-5"] = { "5d-assembling-machine-05" },
+        ["automation-6"] = { "5d-assembling-machine-06" },
+        ["advanced-material-processing-3"] = { "5d-electric-furnace-02" },
+        ["advanced-material-processing-4"] = { "5d-electric-furnace-03" },
+        ["effect-transmission-2"] = { "5d-beacon-02" },
+        ["effect-transmission-3"] = { "5d-beacon-03" },
+        ["logistics-4"] = { "turbo-transport-belt", "turbo-underground-belt", "turbo-splitter" },
+        ["logistics-5"] = { "bob-ultimate-transport-belt", "bob-ultimate-underground-belt", "bob-ultimate-splitter" },
+    })
+end
 if mods["bobtech"] and mods["5dim_automation"] then
     local inputLab = "bob-advanced-logistic-science-pack"
     if data.raw.item[inputLab] then
         for name, lab in pairs(data.raw["lab"]) do
-            if string.sub(name, 1, 7) == "5d-lab-" then
+            if string.sub(name, 1, 7) == "5d-lab-" or string.sub(name, 1, 10) == "5d-biolab-" then
                 local present = false
                 for _, input in ipairs(lab.inputs) do
                     if input == inputLab then

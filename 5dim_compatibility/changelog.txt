@@ -9,7 +9,13 @@ Date: 2026-12-09
       on Space Age.
     - Bob's heat exchangers no longer upgrade into 5Dim heat exchangers. Each
       mod keeps its own upgrade line.
-    - 5Dim labs accept Bob's advanced logistic science pack.
+    - 5Dim labs and biolabs accept Bob's advanced logistic science pack.
+    - With Bob's mods, 5Dim assemblers 4 to 6, electric furnaces 2 and 3 and
+      beacons 2 and 3 can be researched again. They are unlocked by Bob's
+      research of the same tier.
+    - With Bob's Logistics and 5Dim's Transport, Bob's turbo and ultimate belts
+      can be researched again. They are unlocked by 5Dim's logistics research
+      of the same tier.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2025-07-01

@@ -2,7 +2,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "advanced-material-processing-12",
+            name = "5d-advanced-material-processing-12",
             icons = {
                 {
                     icon = "__base__/graphics/technology/advanced-material-processing.png",
@@ -22,7 +22,7 @@ data:extend(
                 }
             },
             prerequisites = {
-                "advanced-material-processing-11",
+                "5d-advanced-material-processing-11",
                 "utility-science-pack"
             },
             unit = {

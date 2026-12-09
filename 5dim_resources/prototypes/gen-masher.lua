@@ -138,7 +138,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-1", "advanced-material-processing-3" }
+        prerequisites = { "5d-masher-1", "5d-advanced-material-processing-3" }
     },
     [3] = {
         basePacks = {
@@ -146,7 +146,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-2", "advanced-material-processing-4" }
+        prerequisites = { "5d-masher-2", "5d-advanced-material-processing-4" }
     },
     [4] = {
         basePacks = {
@@ -154,7 +154,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-3", "advanced-material-processing-5" }
+        prerequisites = { "5d-masher-3", "5d-advanced-material-processing-5" }
     },
     [5] = {
         basePacks = {
@@ -163,7 +163,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-4", "advanced-material-processing-6", "production-science-pack" }
+        prerequisites = { "5d-masher-4", "5d-advanced-material-processing-6", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -172,7 +172,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-5", "advanced-material-processing-7" }
+        prerequisites = { "5d-masher-5", "5d-advanced-material-processing-7" }
     },
     [7] = {
         basePacks = {
@@ -181,7 +181,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-6", "advanced-material-processing-8" }
+        prerequisites = { "5d-masher-6", "5d-advanced-material-processing-8" }
     },
     [8] = {
         basePacks = {
@@ -191,7 +191,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-7", "utility-science-pack", "advanced-material-processing-9" }
+        prerequisites = { "5d-masher-7", "utility-science-pack", "5d-advanced-material-processing-9" }
     },
     [9] = {
         basePacks = {
@@ -201,7 +201,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-8", "advanced-material-processing-10" }
+        prerequisites = { "5d-masher-8", "5d-advanced-material-processing-10" }
     },
     [10] = {
         basePacks = {
@@ -211,7 +211,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "5d-masher-9", "advanced-material-processing-11" }
+        prerequisites = { "5d-masher-9", "5d-advanced-material-processing-11" }
     }
 }
 

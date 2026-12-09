@@ -5,6 +5,10 @@ Date: 2026-12-09
     - 5Dim research now has its own names, so it no longer clashes with other
       mods that use the same names, such as Bob's mods. Research you already
       did is kept.
+  Bugfixes:
+    - Foundation can now be placed on Yeters' lava, oil ocean, deep lake and
+      wetland, and ice platform on its ammoniacal ocean, just like on the
+      original planets.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-01

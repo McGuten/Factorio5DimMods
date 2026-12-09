@@ -96,10 +96,6 @@ local function getTransportLogisticsPrerequisite(tier)
         return "turbo-transport-belt"
     end
 
-    if mods["space-age"] and tier >= 5 then
-        return "5d-logistics-" .. (tier - 1)
-    end
-
     -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de 5Dim.
     if tier <= 3 then
         return "logistics-" .. tier

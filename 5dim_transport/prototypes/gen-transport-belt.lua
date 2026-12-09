@@ -103,11 +103,10 @@ local function addPrerequisiteIfMissing(prerequisites, prerequisite)
     table.insert(prerequisites, prerequisite)
 end
 
+-- Cada Mk lo desbloquea su Logistics del mismo numero. Con Space Age el Mk4 es
+-- la cinta turbo vanilla y no hay 5d-logistics-4 jugable (ver
+-- logistics-placeholder.lua y la migracion 5dim_transport_2.1.2.lua).
 local function getLogisticsTechLevel(tier)
-    if mods["space-age"] and tier >= 5 then
-        return tier - 1
-    end
-
     return tier
 end
 

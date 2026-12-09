@@ -5,6 +5,10 @@ Date: 2026-12-09
     - 5Dim research now has its own names, so it no longer clashes with other
       mods that use the same names, such as Bob's mods. Research you already
       did is kept.
+  Bugfixes:
+    - With Space Age, each Mk is now unlocked by the Logistics research with
+      the same number (Mk5 by Logistics 5, and so on), instead of one number
+      behind. Belts you already unlocked stay unlocked.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-09

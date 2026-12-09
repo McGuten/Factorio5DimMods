@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.6
+Date: 2026-12-09
+  Bugfixes:
+    - The MK10 fusion reactor, fusion generator, tesla turret, railgun turret and
+      fusion reactor equipment could not be crafted, because they asked for fusion
+      plasma. They now use quantum processors instead.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.5
 Date: 2026-12-01
   Bugfixes:

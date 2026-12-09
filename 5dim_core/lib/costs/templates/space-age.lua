@@ -954,7 +954,7 @@ Templates.fusionReactor = {
     },
     [10] = {
         { type = "item", name = "5d-fusion-reactor-building-09", amount = 1 },
-        { type = "fluid", name = "fusion-plasma", amount = 200 }
+        { type = "item", name = "quantum-processor", amount = 20 }
     }
 }
 
@@ -999,7 +999,7 @@ Templates.fusionGenerator = {
     },
     [10] = {
         { type = "item", name = "5d-fusion-generator-09", amount = 1 },
-        { type = "fluid", name = "fusion-plasma", amount = 100 }
+        { type = "item", name = "quantum-processor", amount = 10 }
     }
 }
 
@@ -1093,7 +1093,7 @@ Templates.teslaTurretSA = {
     },
     [10] = {
         { type = "item", name = "5d-tesla-turret-sa-09", amount = 1 },
-        { type = "fluid", name = "fusion-plasma", amount = 100 }
+        { type = "item", name = "quantum-processor", amount = 10 }
     }
 }
 
@@ -1139,7 +1139,7 @@ Templates.railgunTurret = {
     },
     [10] = {
         { type = "item", name = "5d-railgun-turret-09", amount = 1 },
-        { type = "fluid", name = "fusion-plasma", amount = 100 }
+        { type = "item", name = "quantum-processor", amount = 10 }
     }
 }
 
@@ -1234,7 +1234,7 @@ Templates.fusionReactorEquipment = {
     },
     [10] = {
         { type = "item", name = "5d-fusion-reactor-equipment-09", amount = 1 },
-        { type = "fluid", name = "fusion-plasma", amount = 100 }
+        { type = "item", name = "quantum-processor", amount = 10 }
     }
 }
 

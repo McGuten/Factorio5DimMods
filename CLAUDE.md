@@ -103,11 +103,14 @@ Un hook al terminar cada turno avisa si queda un mod con cambios sin version,
 con locales desincronizados o que no carga en Factorio (suite smoke, cacheada
 mientras los cambios no varien).
 
-## Discord
+## Discord y GitHub
 
 - **`/triaje-discord`**: revisa los reportes nuevos, los clasifica (bug nuestro,
   incompatibilidad con otro mod, ya arreglado...) y redacta respuestas. Decide el
   usuario; no se envia nada sin su OK.
+- **`/triaje-github`**: lo mismo con los issues y PR abiertos del repo (con
+  `gh`): clasifica, propone etiquetas, cierres y salida de cada PR, y redacta
+  comentarios. Nada se comenta, etiqueta, cierra ni mergea sin su OK.
 - **`/anunciar`**: redacta un anuncio en #announcements con lo publicado desde el
   ultimo. Mismo criterio de envio.
 

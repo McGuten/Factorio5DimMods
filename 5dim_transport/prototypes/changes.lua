@@ -55,6 +55,28 @@ if mods["space-age"] then
     })
 end
 
+-- Space Age lets the foundry craft tier 1-3 belts, undergrounds and splitters
+-- (it adds "metallurgy" to the vanilla recipes in its data stage, so the 5Dim
+-- copies inherit it). Loaders are not part of that list; tier 1 and 2 loaders
+-- have no fluid ingredient either, so they were the only ones the foundry
+-- could not make. Tier 3+ already get a foundry category from their recipe.
+if mods["space-age"] then
+    for _, recipe_name in pairs({ "loader", "fast-loader", "5d-loader-1x1-01", "5d-loader-1x1-02" }) do
+        local recipe = data.raw.recipe[recipe_name]
+        if recipe then
+            recipe.categories = recipe.categories or { recipe.category or "crafting" }
+            recipe.category = nil
+            local present = false
+            for _, category in pairs(recipe.categories) do
+                if category == "metallurgy" then present = true end
+            end
+            if not present then
+                table.insert(recipe.categories, "metallurgy")
+            end
+        end
+    end
+end
+
 -- Misc
 data.raw["loader-1x1"]["loader-1x1"].hidden = false
 

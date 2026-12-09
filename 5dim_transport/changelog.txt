@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-09
+  Bugfixes:
+    - The foundry can now make tier 1 and 2 loaders, like the belts of those tiers.
+    - Fixed a crash on load with mods that add their own upgrade for the underground
+      pipe, such as One More Tier or Omnimatter.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2026-07-06
   Major Features:

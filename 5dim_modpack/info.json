@@ -1,6 +1,6 @@
 {
     "name": "5dim_modpack",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "factorio_version": "2.1",
     "title": "5Dim's mod - Modpack",
     "author": "5Dim",
@@ -15,6 +15,7 @@
         "5dim_autofill >= 2.0.0",
         "5dim_automation >= 2.0.3",
         "5dim_battlefield >= 2.0.7",
+        "5dim_compatibility >= 2.1.1",
         "5dim_core >= 2.0.42",
         "5dim_enemies >= 2.0.3",
         "5dim_energy >= 2.0.7",

@@ -77,7 +77,7 @@ function genFlamethrowerTurrets(inputs)
 
     -- Technology - extends vanilla flamethrower as flamethrower-2, flamethrower-3, etc.
     if inputs.tech then
-        tech.name = "flamethrower-" .. inputs.tech.number
+        tech.name = "5d-flamethrower-" .. inputs.tech.number
         tech.icon = item.icon
         tech.icon_size = 64
         tech.unit.count = inputs.tech.count

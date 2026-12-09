@@ -45,7 +45,7 @@ function genFluidWagons(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "fluid-wagon-" .. inputs.tech.number
+        tech.name = "5d-fluid-wagon-" .. inputs.tech.number
         tech.icon = item.icon
         tech.icon_size = 64
         tech.unit.count = inputs.tech.count

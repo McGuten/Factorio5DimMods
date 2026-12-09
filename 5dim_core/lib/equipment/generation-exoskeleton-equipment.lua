@@ -41,7 +41,7 @@ function genExoskeletons(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "exoskeleton-equipment-" .. inputs.tech.number
+        tech.name = "5d-exoskeleton-equipment-" .. inputs.tech.number
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = item.icon,

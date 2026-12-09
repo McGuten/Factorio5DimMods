@@ -426,7 +426,7 @@ function genTransportBelts(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "logistics-" .. inputs.tech.number
+        tech.name = "5d-logistics-" .. inputs.tech.number
         -- tech.icon = itemTransportBelt.icon
         -- tech.icon_size = 64
         tech.unit.count = inputs.tech.count

@@ -125,7 +125,7 @@ function genInserters(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "bulk-inserter-" .. inputs.tech.number
+        tech.name = "5d-bulk-inserter-" .. inputs.tech.number
         -- tech.icon = itemTransportBelt.icon
         -- tech.icon_size = 64
         tech.unit.count = inputs.tech.count

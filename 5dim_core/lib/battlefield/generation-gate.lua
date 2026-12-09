@@ -48,7 +48,7 @@ function genGates(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "gate-" .. inputs.tech.number
+        tech.name = "5d-gate-" .. inputs.tech.number
         --tech.icon = "__base__/graphics/technology/oil-refinery.png"
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs

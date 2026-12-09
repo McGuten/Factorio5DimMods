@@ -43,7 +43,7 @@ function genSolarPanels(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "solar-panel-equipment-" .. inputs.tech.number
+        tech.name = "5d-solar-panel-equipment-" .. inputs.tech.number
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = item.icon,

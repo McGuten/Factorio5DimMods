@@ -10,29 +10,29 @@ local logisticChestTypes = {
     ["passive-provider"] = {
         logisticMode = "passive-provider",
         subgroup = "logistic-pasive",
-        techPrefix = "logistic-chest-passive-provider"
+        techPrefix = "5d-logistic-chest-passive-provider"
     },
     ["active-provider"] = {
         logisticMode = "active-provider",
         subgroup = "logistic-active",
-        techPrefix = "logistic-chest-active-provider"
+        techPrefix = "5d-logistic-chest-active-provider"
     },
     ["storage"] = {
         logisticMode = "storage",
         subgroup = "logistic-storage",
-        techPrefix = "logistic-chest-storage",
+        techPrefix = "5d-logistic-chest-storage",
         maxLogisticSlots = 1
     },
     ["buffer"] = {
         logisticMode = "buffer",
         subgroup = "logistic-buffer",
-        techPrefix = "logistic-chest-buffer",
+        techPrefix = "5d-logistic-chest-buffer",
         trashInventorySize = 20
     },
     ["requester"] = {
         logisticMode = "requester",
         subgroup = "logistic-requester",
-        techPrefix = "logistic-chest-requester"
+        techPrefix = "5d-logistic-chest-requester"
     }
 }
 

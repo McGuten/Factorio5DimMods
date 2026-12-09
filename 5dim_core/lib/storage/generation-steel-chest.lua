@@ -62,7 +62,7 @@ function genSteelChests(inputs)
     if inputs.tech then
         -- Technology
         local tech = table.deepcopy(data.raw.technology["steel-processing"])
-        tech.name = "steel-chest-" .. inputs.tech.number
+        tech.name = "5d-steel-chest-" .. inputs.tech.number
         tech.localised_name = nil  -- Use locale file instead
         setPrototypeTierIcon(tech, baseIconPath, tier, inputs.techIconPath, 64)
         tech.unit.count = inputs.tech.count

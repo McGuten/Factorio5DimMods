@@ -42,7 +42,7 @@ function genStorageTanks(inputs)
 
     if inputs.tech then
         -- Technology
-        tech.name = "fluid-handling-" .. inputs.tech.number
+        tech.name = "5d-fluid-handling-" .. inputs.tech.number
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs
         tech.prerequisites = inputs.tech.prerequisites

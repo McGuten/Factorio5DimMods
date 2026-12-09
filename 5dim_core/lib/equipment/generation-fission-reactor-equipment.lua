@@ -49,7 +49,7 @@ function genFissionReactors(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "fission-reactor-equipment-" .. inputs.tech.number
+        tech.name = "5d-fission-reactor-equipment-" .. inputs.tech.number
         setPrototypeIcons(tech)
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs

@@ -52,7 +52,7 @@ function genStackInserters(inputs)
 
         -- Technology
         if inputs.tech then
-            tech.name = "stack-inserter-" .. inputs.tech.number
+            tech.name = "5d-stack-inserter-" .. inputs.tech.number
             -- tech.icon = itemTransportBelt.icon
             -- tech.icon_size = 64
             tech.unit.count = inputs.tech.count

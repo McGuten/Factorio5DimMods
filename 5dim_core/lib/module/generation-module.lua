@@ -90,7 +90,7 @@ function genModules(inputs)
 
     -- Technology
     if inputs.new then
-        techSpeed.name = "speed-module-" .. inputs.tech.number
+        techSpeed.name = "5d-speed-module-" .. inputs.tech.number
         techSpeed.icon = technologyIcons.speed.icon
         techSpeed.icon_size = technologyIcons.speed.icon_size
         techSpeed.icons = nil
@@ -146,7 +146,7 @@ function genModules(inputs)
 
     -- Technology
     if inputs.new then
-        techEffectivity.name = "efficiency-module-" .. inputs.tech.number
+        techEffectivity.name = "5d-efficiency-module-" .. inputs.tech.number
         techEffectivity.icon = technologyIcons.effectivity.icon
         techEffectivity.icon_size = technologyIcons.effectivity.icon_size
         techEffectivity.icons = nil
@@ -202,7 +202,7 @@ function genModules(inputs)
 
     -- Technology
     if inputs.new then
-        techProductivity.name = "productivity-module-" .. inputs.tech.number
+        techProductivity.name = "5d-productivity-module-" .. inputs.tech.number
         techProductivity.icon = technologyIcons.productivity.icon
         techProductivity.icon_size = technologyIcons.productivity.icon_size
         techProductivity.icons = nil
@@ -259,7 +259,7 @@ function genModules(inputs)
 
         if inputs.new then
             -- Technology
-            techQuality.name = "quality-module-" .. inputs.tech.number
+            techQuality.name = "5d-quality-module-" .. inputs.tech.number
             techQuality.icon = technologyIcons.quality.icon
             techQuality.icon_size = technologyIcons.quality.icon_size
             techQuality.icons = nil

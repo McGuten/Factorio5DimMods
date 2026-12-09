@@ -42,7 +42,7 @@ function genElectricFurnaces(inputs)
 
     if inputs.tech then
         -- Technology
-        tech.name = "advanced-material-processing-" .. inputs.tech.number
+        tech.name = "5d-advanced-material-processing-" .. inputs.tech.number
         tech.unit.count = inputs.tech.count
         tech.unit.ingredients = inputs.tech.packs
         tech.prerequisites = inputs.tech.prerequisites

@@ -46,7 +46,7 @@ function genPersonalLaserDefenses(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "personal-laser-defense-equipment-" .. inputs.tech.number
+        tech.name = "5d-personal-laser-defense-equipment-" .. inputs.tech.number
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = item.icon,

@@ -38,7 +38,7 @@ function genFusionReactors(inputs)
 
     -- Technology
     if inputs.tech then
-        tech.name = "fusion-reactor-equipment-" .. inputs.tech.number
+        tech.name = "5d-fusion-reactor-equipment-" .. inputs.tech.number
         if tech.icons and tech.icons[2] then
             tech.icons[1] = {
                 icon = item.icon,

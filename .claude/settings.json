@@ -22,7 +22,10 @@
       "Bash(file:*)",
       "Bash(unzip -l:*)",
       "Bash(bash -n:*)",
-      "Read(~/factorio/**)"
+      "Read(~/factorio/**)",
+      "mcp__discord__list_channels",
+      "mcp__discord__list_threads",
+      "mcp__discord__read_messages"
     ],
     "ask": [
       "Bash(./scripts/publish-5dim-mods.py --publish:*)",
@@ -36,10 +39,15 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-checks.py\"",
-            "timeout": 30
+            "timeout": 180
           }
         ]
       }
     ]
+  },
+  "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
   }
 }

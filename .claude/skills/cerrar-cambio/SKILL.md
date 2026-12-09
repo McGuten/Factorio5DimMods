@@ -79,6 +79,8 @@ indentacion y los items con cuatro).
 
 ### Lo lee un jugador, no un programador
 
+Estilo de cada linea: [docs/escribir-para-jugadores.md](../../../docs/escribir-para-jugadores.md).
+
 Un changelog **solo lleva lo que cambia para quien juega**, contado como se lo
 contarias a alguien que no ha visto el codigo. Si una frase no le dice que va a
 notar en su partida, sobra.

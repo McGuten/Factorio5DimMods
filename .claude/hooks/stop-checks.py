@@ -3,6 +3,9 @@
 
 1. Mods con contenido cambiado sin subir la version en su info.json.
 2. Locales desincronizados, si se ha tocado algun .cfg o .lua.
+3. Que los mods carguen en Factorio (suite smoke), si hay cambios en algun mod.
+   El resultado se cachea por el contenido de los cambios: mientras no cambien,
+   no se vuelve a lanzar.
 
 "Cambiado" es lo que aun no ha llegado al remoto: el arbol de trabajo (staged,
 sin stage y sin seguimiento) mas los commits por delante del upstream. Un mod
@@ -19,6 +22,7 @@ entrar en bucle: si el cambio no necesita version, basta con decirlo.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -26,6 +30,8 @@ import sys
 from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+MOD_PATHSPEC = "5dim_*"
+SMOKE_TIMEOUT = 150
 
 
 def load_publish_module():
@@ -43,6 +49,14 @@ def git(*arguments: str) -> str | None:
         ["git", "-C", str(REPO_ROOT), *arguments],
         capture_output=True,
         text=True,
+    )
+    return result.stdout if result.returncode == 0 else None
+
+
+def git_bytes(*arguments: str) -> bytes | None:
+    result = subprocess.run(
+        ["git", "-C", str(REPO_ROOT), *arguments],
+        capture_output=True,
     )
     return result.stdout if result.returncode == 0 else None
 
@@ -93,6 +107,76 @@ def locale_problems(paths: set[str]) -> str:
     return summary or result.stdout[-1500:]
 
 
+def mod_changes_hash() -> str:
+    """Huella de todo lo que difiere del remoto en los mods, sin seguimiento incluido."""
+    digest = hashlib.sha256()
+    diff = git_bytes("diff", "@{upstream}", "--", MOD_PATHSPEC)
+    if diff is None:
+        diff = git_bytes("diff", "HEAD", "--", MOD_PATHSPEC) or b""
+    digest.update(diff)
+    untracked = git("ls-files", "--others", "--exclude-standard", "--", MOD_PATHSPEC) or ""
+    for name in sorted(untracked.splitlines()):
+        digest.update(name.encode())
+        try:
+            digest.update((REPO_ROOT / name).read_bytes())
+        except OSError:
+            pass
+    return digest.hexdigest()
+
+
+def smoke_cache_file() -> Path | None:
+    git_dir = git("rev-parse", "--absolute-git-dir")
+    return Path(git_dir.strip()) / "claude-smoke-ok" if git_dir else None
+
+
+def smoke_problems(paths: set[str]) -> tuple[str, str]:
+    """Devuelve (motivo de bloqueo, aviso sin bloqueo)."""
+    touched = [
+        p for p in paths
+        if PurePosixPath(p).parts[0].startswith("5dim_") and not p.endswith(".md")
+    ]
+    if not touched:
+        return "", ""
+
+    cache = smoke_cache_file()
+    fingerprint = mod_changes_hash()
+    if cache and cache.exists() and cache.read_text().strip() == fingerprint:
+        return "", ""
+
+    try:
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(REPO_ROOT / "scripts" / "validate-factorio-profiles.py"),
+                "--test-set",
+                "smoke",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=SMOKE_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        return "", "La suite smoke no termino a tiempo; no se ha comprobado la carga."
+
+    if result.returncode == 0:
+        if cache:
+            cache.write_text(fingerprint)
+        return "", ""
+
+    if "No se encuentra el binario de Factorio" in result.stderr:
+        return "", "No se encuentra Factorio: no se ha comprobado que los mods carguen."
+
+    output = result.stdout
+    start = output.find("Informe breve de tests")
+    end = output.find("summary.json:")
+    report = output[start:end].strip() if start != -1 else (output + result.stderr)[-1500:]
+    return (
+        "La suite smoke falla: los mods no cargan en Factorio. Corrige el primer "
+        "error real (el log manda) y vuelve a validar.\n" + report[:3000],
+        "",
+    )
+
+
 def main() -> int:
     try:
         payload = json.load(sys.stdin)
@@ -125,8 +209,17 @@ def main() -> int:
             "5dim_locale/locale/en y en.example:\n" + locales
         )
 
+    smoke_reason, smoke_warning = smoke_problems(paths)
+    if smoke_reason:
+        reasons.append(smoke_reason)
+
+    output: dict[str, str] = {}
     if reasons:
-        print(json.dumps({"decision": "block", "reason": "\n\n".join(reasons)}))
+        output = {"decision": "block", "reason": "\n\n".join(reasons)}
+    if smoke_warning:
+        output["systemMessage"] = smoke_warning
+    if output:
+        print(json.dumps(output))
     return 0
 
 

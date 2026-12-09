@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: 2026-12-09
+  Major Features:
+    - First release for Factorio 2.1.
+  Bugfixes:
+    - The game loads again with Bob's mods. Bob's Power works with 5Dim's
+      Energy and 5Dim's Nuclear, and Bob's Logistics with 5Dim's Transport
+      on Space Age.
+    - Bob's heat exchangers no longer upgrade into 5Dim heat exchangers. Each
+      mod keeps its own upgrade line.
+    - 5Dim labs accept Bob's advanced logistic science pack.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 2025-07-01
   Changes:

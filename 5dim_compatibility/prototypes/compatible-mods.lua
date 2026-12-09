@@ -44,44 +44,106 @@ if mods["aai-industry"] and mods["space-exploration"] then
     data.raw["offshore-pump"]["offshore-pump"].next_upgrade = nil
 end
 
--- Bobs mod compatibility
+-- Bob's mods compatibility
+-- Bob's crea sus tiers copiando la entidad vanilla despues de que 5Dim la haya
+-- tocado, y le cambia el fast_replaceable_group. Factorio exige que toda cadena
+-- de next_upgrade comparta grupo, asi que aqui se recolocan las dos cadenas.
+
+-- Los tiers 5d que cuelgan de una entidad vanilla siguen el grupo con el que
+-- acaba esa entidad (Bob's lo reasigna despues de que carguemos).
+local function follow_vanilla_group(entityType, vanillaName)
+    local entities = data.raw[entityType]
+    local vanilla = entities and entities[vanillaName]
+    if not vanilla then
+        return
+    end
+    local group = vanilla.fast_replaceable_group
+    local seen = { [vanillaName] = true }
+    local nextName = vanilla.next_upgrade
+    -- La cadena puede pasar primero por los tiers de Bob's antes de llegar a los 5d.
+    while nextName and not seen[nextName] and entities[nextName] do
+        seen[nextName] = true
+        if string.sub(nextName, 1, 3) == "5d-" then
+            entities[nextName].fast_replaceable_group = group
+        end
+        nextName = entities[nextName].next_upgrade
+    end
+end
+
+-- Un tier de Bob's que hereda al copiar el vanilla nuestra mejora (hacia un 5d)
+-- la pierde: cada mod mantiene su propia cadena.
+local function drop_inherited_5d_upgrade(entityType, names)
+    local entities = data.raw[entityType]
+    for _, name in ipairs(names) do
+        local entity = entities and entities[name]
+        if entity and entity.next_upgrade and string.sub(entity.next_upgrade, 1, 3) == "5d-" then
+            entity.next_upgrade = nil
+        end
+    end
+end
+
 if mods["bobpower"] and mods["5dim_nuclear"] then
-    data.raw.boiler["heat-exchanger"].fast_replaceable_group = "heat-exchanger"
-    data.raw.boiler["heat-exchanger-2"].fast_replaceable_group = "heat-exchanger"
-    data.raw.boiler["heat-exchanger-3"].fast_replaceable_group = "heat-exchanger"
-    data.raw.boiler["heat-exchanger"].fast_replaceable_group = "heat-exchanger"
+    drop_inherited_5d_upgrade("boiler", { "bob-heat-exchanger-2", "bob-heat-exchanger-3", "bob-heat-exchanger-4" })
+    follow_vanilla_group("boiler", "heat-exchanger")
 end
 if mods["bobpower"] and mods["5dim_energy"] then
-    data.raw["electric-pole"]["big-electric-pole"].fast_replaceable_group = "big-electric-pole"
-    data.raw["electric-pole"]["big-electric-pole-2"].fast_replaceable_group = "big-electric-pole"
-    data.raw["electric-pole"]["big-electric-pole-3"].fast_replaceable_group = "big-electric-pole"
-    data.raw["electric-pole"]["big-electric-pole-4"].fast_replaceable_group = "big-electric-pole"
-    data.raw["electric-pole"]["substation"].fast_replaceable_group = "substation"
-    data.raw["electric-pole"]["substation-2"].fast_replaceable_group = "substation"
-    data.raw["electric-pole"]["substation-3"].fast_replaceable_group = "substation"
-    data.raw["electric-pole"]["substation-4"].fast_replaceable_group = "substation"
+    follow_vanilla_group("electric-pole", "medium-electric-pole")
+    follow_vanilla_group("electric-pole", "big-electric-pole")
+    follow_vanilla_group("electric-pole", "substation")
 end
-if mods["boblogistics"] and mods["5dim_transport"] then
-    data.raw["pump"]["pump"].fast_replaceable_group = "pump"
-    data.raw["pump"]["bob-pump-2"].fast_replaceable_group = "pump"
-    data.raw["pump"]["bob-pump-3"].fast_replaceable_group = "pump"
-    data.raw["pump"]["bob-pump-4"].fast_replaceable_group = "pump"
-end
-if mods["bobwarfare"] and mods["5dim_battlefield"] then
-    data.raw["ammo-turret"]["gun-turret"].fast_replaceable_group = "gun-turret"
-    data.raw["electric-turret"]["laser-turret"].fast_replaceable_group = "laser-turret"
+-- Con Space Age, 5dim_transport y Bob's Logistics usan el mismo nombre
+-- "logistics-4" y gana la de 5dim_transport (carga despues). Bob's sustituye en
+-- todo el arbol "turbo-transport-belt" por "logistics-4", y la nuestra, que
+-- dependia de la turbo, acaba dependiendo de si misma. Se quita ese requisito y
+-- se hereda en su lugar lo que pedia la tecnologia turbo, que Bob's oculta.
+if mods["boblogistics"] and mods["5dim_transport"] and mods["space-age"] then
+    local technologies = data.raw.technology
+    local turbo = technologies["turbo-transport-belt"]
+    for name, tech in pairs(technologies) do
+        if string.sub(name, 1, 10) == "logistics-" and tech.prerequisites then
+            local prerequisites = {}
+            local hadSelf = false
+            for _, prerequisite in ipairs(tech.prerequisites) do
+                if prerequisite == name then
+                    hadSelf = true
+                else
+                    table.insert(prerequisites, prerequisite)
+                end
+            end
+            if hadSelf and turbo and turbo.prerequisites then
+                for _, inherited in ipairs(turbo.prerequisites) do
+                    local present = inherited == name
+                    for _, prerequisite in ipairs(prerequisites) do
+                        if prerequisite == inherited then
+                            present = true
+                        end
+                    end
+                    if not present then
+                        table.insert(prerequisites, inherited)
+                    end
+                end
+            end
+            tech.prerequisites = prerequisites
+        end
+    end
 end
 if mods["bobtech"] and mods["5dim_automation"] then
-    local inputLab = "advanced-logistic-science-pack"
-    table.insert(data.raw["lab"]["5d-lab-02"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-03"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-04"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-05"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-06"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-07"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-08"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-09"].inputs, inputLab)
-    table.insert(data.raw["lab"]["5d-lab-10"].inputs, inputLab)
+    local inputLab = "bob-advanced-logistic-science-pack"
+    if data.raw.item[inputLab] then
+        for name, lab in pairs(data.raw["lab"]) do
+            if string.sub(name, 1, 7) == "5d-lab-" then
+                local present = false
+                for _, input in ipairs(lab.inputs) do
+                    if input == inputLab then
+                        present = true
+                    end
+                end
+                if not present then
+                    table.insert(lab.inputs, inputLab)
+                end
+            end
+        end
+    end
 end
 
 -- Transport drones

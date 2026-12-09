@@ -21,6 +21,7 @@ Keep mixed modpacks cleaner and easier to navigate.
 
 - Requires 5dim_core.
 - Works best when you also use supported third-party mods.
+- Needed if you play 5Dim together with Bob's mods. Without it, some 5Dim modules don't load next to Bob's Power or Bob's Logistics.
 
 ## Notes
 

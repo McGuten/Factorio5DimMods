@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-09
+  Bugfixes:
+    - Turrets and vehicles are no longer filled with things you can build, such
+      as wooden chests or poles that other mods make burnable.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-09-30
   Bugfixes:

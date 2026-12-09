@@ -220,7 +220,11 @@ do
         fuelValues = {}
 
         for name, item in pairs(prototypes.item) do
-            if item.fuel_value and item.fuel_value > 0 then
+            -- Lo que se puede colocar (cofres o postes de madera que otros mods
+            -- hacen quemables) no se usa como combustible: el jugador lo quiere
+            -- para construir.
+            if item.fuel_value and item.fuel_value > 0
+                and not item.place_result and not item.place_as_tile_result then
                 -- Dang these values are crazy, up in the trillions
                 local realScore = (item.stack_size * item.fuel_value) / 10000000
                 fuelValues[name] = realScore

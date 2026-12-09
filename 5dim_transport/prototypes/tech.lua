@@ -7,7 +7,7 @@ if mods["space-age"] then
     data:extend({
         {
             type = "technology",
-            name = "logistics-4",
+            name = "5d-logistics-4",
             icon = "__base__/graphics/technology/logistics-1.png",
             icon_size = 256,
             effects = {},

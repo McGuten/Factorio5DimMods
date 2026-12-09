@@ -97,10 +97,14 @@ local function getTransportLogisticsPrerequisite(tier)
     end
 
     if mods["space-age"] and tier >= 5 then
-        return "logistics-" .. (tier - 1)
+        return "5d-logistics-" .. (tier - 1)
     end
 
-    return "logistics-" .. tier
+    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de 5Dim.
+    if tier <= 3 then
+        return "logistics-" .. tier
+    end
+    return "5d-logistics-" .. tier
 end
 
 local function getStackInserterDeltaPrerequisite(tier)
@@ -148,7 +152,7 @@ local function getTechConfig(tier)
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-2", getTransportLogisticsPrerequisite(3) }
+            prerequisites = { "5d-stack-inserter-2", getTransportLogisticsPrerequisite(3) }
         },
         [4] = {
             basePacks = {
@@ -156,7 +160,7 @@ local function getTechConfig(tier)
                 { "logistic-science-pack", 1 },
                 { "chemical-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-3", getTransportLogisticsPrerequisite(4) }
+            prerequisites = { "5d-stack-inserter-3", getTransportLogisticsPrerequisite(4) }
         },
         [5] = {
             basePacks = {
@@ -165,7 +169,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-4", "production-science-pack", getTransportLogisticsPrerequisite(5) }
+            prerequisites = { "5d-stack-inserter-4", "production-science-pack", getTransportLogisticsPrerequisite(5) }
         },
         [6] = {
             basePacks = {
@@ -174,7 +178,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-5", getTransportLogisticsPrerequisite(6) }
+            prerequisites = { "5d-stack-inserter-5", getTransportLogisticsPrerequisite(6) }
         },
         [7] = {
             basePacks = {
@@ -183,7 +187,7 @@ local function getTechConfig(tier)
                 { "chemical-science-pack", 1 },
                 { "production-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-6", getTransportLogisticsPrerequisite(7) }
+            prerequisites = { "5d-stack-inserter-6", getTransportLogisticsPrerequisite(7) }
         },
         [8] = {
             basePacks = {
@@ -193,7 +197,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-7", "utility-science-pack", getTransportLogisticsPrerequisite(8) }
+            prerequisites = { "5d-stack-inserter-7", "utility-science-pack", getTransportLogisticsPrerequisite(8) }
         },
         [9] = {
             basePacks = {
@@ -203,7 +207,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-8", getTransportLogisticsPrerequisite(9) }
+            prerequisites = { "5d-stack-inserter-8", getTransportLogisticsPrerequisite(9) }
         },
         [10] = {
             basePacks = {
@@ -213,7 +217,7 @@ local function getTechConfig(tier)
                 { "production-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "stack-inserter-9", getTransportLogisticsPrerequisite(10) }
+            prerequisites = { "5d-stack-inserter-9", getTransportLogisticsPrerequisite(10) }
         }
     }
     return configs[tier]

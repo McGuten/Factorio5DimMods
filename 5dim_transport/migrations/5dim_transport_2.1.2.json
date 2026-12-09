@@ -1,0 +1,29 @@
+{
+    "technology": [
+        ["bulk-inserter-2", "5d-bulk-inserter-2"],
+        ["bulk-inserter-3", "5d-bulk-inserter-3"],
+        ["bulk-inserter-4", "5d-bulk-inserter-4"],
+        ["bulk-inserter-5", "5d-bulk-inserter-5"],
+        ["bulk-inserter-6", "5d-bulk-inserter-6"],
+        ["bulk-inserter-7", "5d-bulk-inserter-7"],
+        ["bulk-inserter-8", "5d-bulk-inserter-8"],
+        ["bulk-inserter-9", "5d-bulk-inserter-9"],
+        ["bulk-inserter-10", "5d-bulk-inserter-10"],
+        ["logistics-4", "5d-logistics-4"],
+        ["logistics-5", "5d-logistics-5"],
+        ["logistics-6", "5d-logistics-6"],
+        ["logistics-7", "5d-logistics-7"],
+        ["logistics-8", "5d-logistics-8"],
+        ["logistics-9", "5d-logistics-9"],
+        ["logistics-10", "5d-logistics-10"],
+        ["stack-inserter-2", "5d-stack-inserter-2"],
+        ["stack-inserter-3", "5d-stack-inserter-3"],
+        ["stack-inserter-4", "5d-stack-inserter-4"],
+        ["stack-inserter-5", "5d-stack-inserter-5"],
+        ["stack-inserter-6", "5d-stack-inserter-6"],
+        ["stack-inserter-7", "5d-stack-inserter-7"],
+        ["stack-inserter-8", "5d-stack-inserter-8"],
+        ["stack-inserter-9", "5d-stack-inserter-9"],
+        ["stack-inserter-10", "5d-stack-inserter-10"]
+    ]
+}

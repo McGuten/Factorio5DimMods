@@ -112,7 +112,12 @@ local function getLogisticsTechLevel(tier)
 end
 
 local function getLogisticsTechName(tier)
-    return "logistics-" .. getLogisticsTechLevel(tier)
+    -- Los niveles 1-3 son las tecnologias vanilla; del 4 en adelante, las de 5Dim.
+    local level = getLogisticsTechLevel(tier)
+    if level <= 3 then
+        return "logistics-" .. level
+    end
+    return "5d-logistics-" .. level
 end
 
 local function getTransportBeltProgressionTier(tier)

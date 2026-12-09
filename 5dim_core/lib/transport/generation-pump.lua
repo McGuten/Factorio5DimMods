@@ -34,23 +34,29 @@ function genPumps(inputs)
     entity.pumping_speed = inputs.craftingSpeed
     entity.energy_usage = inputs.energyUsage .. "kW"
     entity.energy_source.emissions_per_minute = inputs.pollution
-    entity.fast_replaceable_group = "pump"
+    -- fast_replaceable_group se hereda de la bomba vanilla ("pipe" en vanilla):
+    -- cambiarlo quita la sustitucion tuberia -> bomba y rompe la carga con mods
+    -- que encadenan su propia bomba a la vanilla (Bob's Logistics).
 
-    -- North
-    entity.animations.north.filename =
-        "__5dim_transport__/graphics/entities/pump/pump-north/pump-north-" .. inputs.number .. ".png"
-
-    -- -- East
-    entity.animations.east.filename =
-        "__5dim_transport__/graphics/entities/pump/pump-east/pump-east-" .. inputs.number .. ".png"
-
-    -- -- South
-    entity.animations.south.filename =
-        "__5dim_transport__/graphics/entities/pump/pump-south/pump-south-" .. inputs.number .. ".png"
-
-    -- -- West
-    entity.animations.west.filename =
-        "__5dim_transport__/graphics/entities/pump/pump-west/pump-west-" .. inputs.number .. ".png"
+    -- Arte por tier. En 2.0 la animacion vanilla va en layers (cuerpo + sombra),
+    -- asi que un filename en la raiz se ignora. Nuestras hojas tienen la sombra
+    -- pintada dentro y la misma rejilla que el cuerpo vanilla: sustituyen la capa
+    -- del cuerpo y se quita la de sombra para no dibujarla dos veces.
+    -- El tier vanilla conserva su arte.
+    if inputs.new then
+        for _, direction in ipairs({ "north", "east", "south", "west" }) do
+            local animation = entity.animations[direction]
+            local filename = "__5dim_transport__/graphics/entities/pump/pump-" .. direction ..
+                "/pump-" .. direction .. "-" .. inputs.number .. ".png"
+            if animation.layers then
+                local body = animation.layers[1]
+                body.filename = filename
+                animation.layers = { body }
+            else
+                animation.filename = filename
+            end
+        end
+    end
 
     data:extend({entity, recipe, item})
 

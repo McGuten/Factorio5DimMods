@@ -4,6 +4,11 @@ Date: 2026-12-09
   Bugfixes:
     - Higher tier tanks now brake harder with each tier, instead of all braking
       like the vanilla tank.
+    - Higher tier pumps show their own colour again, instead of looking like the
+      vanilla pump.
+    - Pumps can be placed over pipes again, like in vanilla.
+    - Fixed a crash on load with mods that add their own upgrade for the vanilla
+      pump, such as Bob's Logistics.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.7
 Date: 2026-12-09

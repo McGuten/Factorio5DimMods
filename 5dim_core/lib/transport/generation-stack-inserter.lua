@@ -1,3 +1,5 @@
+require("__5dim_core__.lib.transport.generation-inserter")
+
 function genStackInserters(inputs)
     if mods['space-age'] then
         local item = table.deepcopy(data.raw.item[inputs.copyName])
@@ -41,25 +43,10 @@ function genStackInserters(inputs)
         entity.energy_source.drain = inputs.energyDrain .. "kW"
         entity.fast_replaceable_group = "inserter"
 
-        -- Platform
-        entity.platform_picture.sheet.filename =
-            "__5dim_transport__/graphics/entities/inserter/inserter-platform-" .. inputs.number .. ".png"
-
-        -- Base hand
-        -- entity.hand_base_picture.filename =
-        -- "__5dim_transport__/graphics/entities/inserter/stack-inserter-hand-base.png"
-
-        -- Hand open
-        entity.hand_open_picture.filename =
-        "__5dim_transport__/graphics/entities/inserter/filter-inserter-hand-open.png"
-        entity.hand_open_picture.width = 72
-        entity.hand_open_picture.height = 164
-
-        -- Hand close
-        entity.hand_closed_picture.filename =
-        "__5dim_transport__/graphics/entities/inserter/filter-inserter-hand-closed.png"
-        entity.hand_closed_picture.width = 72
-        entity.hand_closed_picture.height = 164
+        -- La mano base se queda la del stack inserter de Space Age.
+        entity.platform_picture = fiveDimInserterPlatform(inputs.number)
+        entity.hand_open_picture = fiveDimInserterHand("filter-inserter-hand-open.png", 72, 164)
+        entity.hand_closed_picture = fiveDimInserterHand("filter-inserter-hand-closed.png", 72, 164)
 
         data:extend({ entity, recipe, item })
 

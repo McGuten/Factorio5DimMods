@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.7
+Date: 2026-12-09
+  Bugfixes:
+    - 5Dim's Transport no longer fails to load alongside mods that change the look
+      of vanilla inserters, such as Bob's or Angel's.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.6
 Date: 2026-12-09
   Bugfixes:

@@ -1,3 +1,31 @@
+-- Los sprites se escriben enteros en vez de parchear los del inserter copiado:
+-- otros mods (Bob's, Angel's...) redefinen los graficos vanilla con otra forma
+-- (sin `sheet`, con `layers`...) y el parche rompia la carga.
+local GFX = "__5dim_transport__/graphics/entities/inserter/"
+
+function fiveDimInserterPlatform(number)
+    return {
+        sheet = {
+            filename = GFX .. "inserter-platform-" .. number .. ".png",
+            priority = "extra-high",
+            width = 105,
+            height = 79,
+            shift = util.by_pixel(1.5, 7.5 - 1),
+            scale = 0.5
+        }
+    }
+end
+
+function fiveDimInserterHand(file, width, height)
+    return {
+        filename = GFX .. file,
+        priority = "extra-high",
+        width = width,
+        height = height,
+        scale = 0.25
+    }
+end
+
 function genInserters(inputs)
     -- Copy electric furnace
     local copyName = inputs.copyName
@@ -40,21 +68,10 @@ function genInserters(inputs)
     entity.energy_source.drain = inputs.energyDrain .. "kW"
     entity.fast_replaceable_group = "inserter"
 
-    -- Platform
-    entity.platform_picture.sheet.filename =
-        "__5dim_transport__/graphics/entities/inserter/inserter-platform-" .. inputs.number .. ".png"
-
-    -- Base hand
-    entity.hand_base_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/inserter-hand-base.png"
-
-    -- Hand open
-    entity.hand_open_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/inserter-hand-open.png"
-
-    -- Hand close
-    entity.hand_closed_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/inserter-hand-closed.png"
+    entity.platform_picture = fiveDimInserterPlatform(inputs.number)
+    entity.hand_base_picture = fiveDimInserterHand("inserter-hand-base.png", 32, 136)
+    entity.hand_open_picture = fiveDimInserterHand("inserter-hand-open.png", 72, 164)
+    entity.hand_closed_picture = fiveDimInserterHand("inserter-hand-closed.png", 72, 164)
 
     data:extend({ entity, recipe, item })
 
@@ -99,25 +116,10 @@ function genInserters(inputs)
     entity.energy_source.drain = inputs.energyDrain .. "kW"
     entity.fast_replaceable_group = "inserter"
 
-    -- Platform
-    entity.platform_picture.sheet.filename =
-        "__5dim_transport__/graphics/entities/inserter/inserter-platform-" .. inputs.number .. ".png"
-
-    -- Base hand
-    entity.hand_base_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/stack-inserter-hand-base.png"
-
-    -- Hand open
-    entity.hand_open_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/inserter-hand-open.png"
-    entity.hand_open_picture.width = 72
-    entity.hand_open_picture.height = 164
-
-    -- Hand close
-    entity.hand_closed_picture.filename =
-    "__5dim_transport__/graphics/entities/inserter/inserter-hand-closed.png"
-    entity.hand_closed_picture.width = 72
-    entity.hand_closed_picture.height = 164
+    entity.platform_picture = fiveDimInserterPlatform(inputs.number)
+    entity.hand_base_picture = fiveDimInserterHand("stack-inserter-hand-base.png", 32, 136)
+    entity.hand_open_picture = fiveDimInserterHand("inserter-hand-open.png", 72, 164)
+    entity.hand_closed_picture = fiveDimInserterHand("inserter-hand-closed.png", 72, 164)
 
     data:extend({ entity, recipe, item })
 

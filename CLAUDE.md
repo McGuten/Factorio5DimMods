@@ -6,19 +6,18 @@ rutas de este fichero son **relativas a la raiz del repo**.
 
 ## Donde vive el repo
 
-Se clona en dos sitios, con el mismo contenido:
+El repo solo vive en **WSL**. El juego para probar esta aparte, en `~/factorio`,
+con los mods enlazados por symlink (ver
+[Entorno de pruebas en WSL](#entorno-de-pruebas-en-wsl)).
 
-- **Windows:** dentro de un workspace de Factorio, como `<workspace>/mods`. El
-  resto del workspace (`bin/`, `data/`, `saves/`, `config/`, `script-output/`,
-  `temp/`, `venv/`, `*.dat`, `*.log`) es la instalacion usada para **probar** los
-  mods: no se edita.
-- **WSL:** clon propio, con el juego aparte en `~/factorio` y los mods enlazados
-  por symlink (ver [Entorno de pruebas en WSL](#entorno-de-pruebas-en-wsl)).
+En Windows hay una instalacion de Factorio (`<workspace>`) que **no es un
+repositorio**: `run-factorio-windows.sh` copia ahi los mods para jugar con GPU.
+Lo que hay en `<workspace>/mods` se sobrescribe en cada copia; no se edita ni se
+commitea.
 
 La **referencia de la API de Factorio** (prototype y runtime) esta en
-`<workspace>/doc-html/` en Windows y en `~/factorio/doc-html/` en WSL, con
-`prototype-api.json` y `runtime-api.json`. Consultala antes de inventar campos,
-tipos o comportamientos.
+`~/factorio/doc-html/`, con `prototype-api.json` y `runtime-api.json`.
+Consultala antes de inventar campos, tipos o comportamientos.
 
 ## Documentacion que manda
 
@@ -93,14 +92,24 @@ la publicacion y nunca llega al jugador, sin que nada falle ni avise.
 - El alcance es **el mod que se ha tocado, y solo ese**. No hay version de
   familia. Si otro mod tiene cambios ajenos pendientes, se avisa y no se toca.
 - El changelog va **en ingles** y **para jugadores**: solo lo que notan en la
-  partida, sin vocabulario tecnico.
+  partida, sin vocabulario tecnico. Todo texto de cara al jugador (changelog,
+  Discord, portal) sigue [docs/escribir-para-jugadores.md](docs/escribir-para-jugadores.md).
 - Si el modulo necesita un `5dim_core` nuevo, se sube la cota en su `info.json`.
 
 El procedimiento completo (dry-run, diff contra el portal, formato del
 changelog, ejemplos) esta en la skill **`/cerrar-cambio`**
 ([.claude/skills/cerrar-cambio/SKILL.md](.claude/skills/cerrar-cambio/SKILL.md)).
-Un hook al terminar cada turno avisa si queda un mod con cambios sin version o
-con locales desincronizados.
+Un hook al terminar cada turno avisa si queda un mod con cambios sin version,
+con locales desincronizados o que no carga en Factorio (suite smoke, cacheada
+mientras los cambios no varien).
+
+## Discord
+
+- **`/triaje-discord`**: revisa los reportes nuevos, los clasifica (bug nuestro,
+  incompatibilidad con otro mod, ya arreglado...) y redacta respuestas. Decide el
+  usuario; no se envia nada sin su OK.
+- **`/anunciar`**: redacta un anuncio en #announcements con lo publicado desde el
+  ultimo. Mismo criterio de envio.
 
 ## Commits
 
@@ -110,7 +119,8 @@ Lo que no es un mod (`docs/`, `scripts/`, `CLAUDE.md`) va en sus propios commits
 igual de separados.
 
 **El mensaje es una linea, y una sola.** Corta, que de contexto de que cambia y
-por que se entiende, sin extenderse. Sin cuerpo ni parrafos debajo.
+por que se entiende, sin extenderse. Sin cuerpo ni parrafos debajo, y sin
+`Co-Authored-By` ni ninguna otra linea de atribucion.
 
 ```text
 5dim_core: colorea por tier las maquinas de Space Age
@@ -174,8 +184,7 @@ ver que los mods cargan, no para revisar arte en movimiento. Para eso esta
 arranca su `.exe` por la interop, con GPU real.
 
 Editar un mod ya enlazado no necesita ningun paso de copia: basta reiniciar
-Factorio. La validacion y la publicacion son Python y corren en los dos
-entornos, asi que no queda nada atado a PowerShell. Detalle en
+Factorio. Nada depende de PowerShell. Detalle en
 [docs/entorno-wsl-factorio.md](docs/entorno-wsl-factorio.md) y lista completa de
 comandos en [docs/comandos.md](docs/comandos.md).
 

@@ -112,7 +112,7 @@ local techConfig = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-2" }
+        prerequisites = { "5d-steel-chest-2" }
     },
     [4] = {
         basePacks = {
@@ -120,7 +120,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-3", "chemical-science-pack" }
+        prerequisites = { "5d-steel-chest-3", "chemical-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -129,7 +129,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-4", "production-science-pack" }
+        prerequisites = { "5d-steel-chest-4", "production-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -138,7 +138,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-5", "production-science-pack" }
+        prerequisites = { "5d-steel-chest-5", "production-science-pack" }
     },
     [7] = {
         basePacks = {
@@ -147,7 +147,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-6" }
+        prerequisites = { "5d-steel-chest-6" }
     },
     [8] = {
         basePacks = {
@@ -157,7 +157,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-7", "utility-science-pack" }
+        prerequisites = { "5d-steel-chest-7", "utility-science-pack" }
     },
     [9] = {
         basePacks = {
@@ -167,7 +167,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-8" }
+        prerequisites = { "5d-steel-chest-8" }
     },
     [10] = {
         basePacks = {
@@ -177,7 +177,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "steel-chest-9" }
+        prerequisites = { "5d-steel-chest-9" }
     }
 }
 

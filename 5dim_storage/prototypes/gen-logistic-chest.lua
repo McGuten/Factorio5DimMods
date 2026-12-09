@@ -108,31 +108,31 @@ local logisticChestTypes = {
         name = "passive-provider",
         template = "passiveProviderChest",
         techPrerequisiteBase = "logistic-robotics",
-        techPrefix = "logistic-chest-passive-provider"
+        techPrefix = "5d-logistic-chest-passive-provider"
     },
     {
         name = "active-provider",
         template = "activeProviderChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "logistic-chest-active-provider"
+        techPrefix = "5d-logistic-chest-active-provider"
     },
     {
         name = "storage",
         template = "storageChest",
         techPrerequisiteBase = "logistic-robotics",
-        techPrefix = "logistic-chest-storage"
+        techPrefix = "5d-logistic-chest-storage"
     },
     {
         name = "buffer",
         template = "bufferChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "logistic-chest-buffer"
+        techPrefix = "5d-logistic-chest-buffer"
     },
     {
         name = "requester",
         template = "requesterChest",
         techPrerequisiteBase = "logistic-system",
-        techPrefix = "logistic-chest-requester"
+        techPrefix = "5d-logistic-chest-requester"
     }
 }
 

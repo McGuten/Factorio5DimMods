@@ -123,7 +123,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-2", "5d-storage-tank-multi-1" }
+        prerequisites = { "5d-fluid-handling-2", "5d-storage-tank-multi-1" }
     },
     [3] = {
         basePacks = {
@@ -132,7 +132,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-3", "production-science-pack", "5d-storage-tank-multi-2" }
+        prerequisites = { "5d-fluid-handling-3", "production-science-pack", "5d-storage-tank-multi-2" }
     },
     [4] = {
         basePacks = {
@@ -141,7 +141,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-4", "5d-storage-tank-multi-3" }
+        prerequisites = { "5d-fluid-handling-4", "5d-storage-tank-multi-3" }
     },
     [5] = {
         basePacks = {
@@ -150,7 +150,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-5", "5d-storage-tank-multi-4" }
+        prerequisites = { "5d-fluid-handling-5", "5d-storage-tank-multi-4" }
     },
     [6] = {
         basePacks = {
@@ -159,7 +159,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-6", "5d-storage-tank-multi-5" }
+        prerequisites = { "5d-fluid-handling-6", "5d-storage-tank-multi-5" }
     },
     [7] = {
         basePacks = {
@@ -168,7 +168,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-7", "5d-storage-tank-multi-6" }
+        prerequisites = { "5d-fluid-handling-7", "5d-storage-tank-multi-6" }
     },
     [8] = {
         basePacks = {
@@ -178,7 +178,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-8", "utility-science-pack", "5d-storage-tank-multi-7" }
+        prerequisites = { "5d-fluid-handling-8", "utility-science-pack", "5d-storage-tank-multi-7" }
     },
     [9] = {
         basePacks = {
@@ -188,7 +188,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-9", "5d-storage-tank-multi-8" }
+        prerequisites = { "5d-fluid-handling-9", "5d-storage-tank-multi-8" }
     },
     [10] = {
         basePacks = {
@@ -198,7 +198,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "fluid-handling-10", "5d-storage-tank-multi-9" }
+        prerequisites = { "5d-fluid-handling-10", "5d-storage-tank-multi-9" }
     }
 }
 

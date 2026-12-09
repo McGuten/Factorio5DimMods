@@ -13,55 +13,55 @@ local finalSpaceAgePacks = {
 }
 
 local techProgressions = {
-    ["crafting-speed-16"] = {
+    ["5d-crafting-speed-16"] = {
         packs = { "metallurgic-science-pack" },
         prerequisites = { "metallurgic-science-pack" }
     },
-    ["crafting-speed-21"] = {
+    ["5d-crafting-speed-21"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["crafting-speed-26"] = {
+    ["5d-crafting-speed-26"] = {
         packs = { "cryogenic-science-pack" },
         prerequisites = { "cryogenic-science-pack" }
     },
-    ["mining-speed-16"] = {
+    ["5d-mining-speed-16"] = {
         packs = { "metallurgic-science-pack" },
         prerequisites = { "metallurgic-science-pack" }
     },
-    ["mining-speed-21"] = {
+    ["5d-mining-speed-21"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["mining-speed-26"] = {
+    ["5d-mining-speed-26"] = {
         packs = { "cryogenic-science-pack" },
         prerequisites = { "cryogenic-science-pack" }
     },
-    ["worker-robots-battery-6"] = {
+    ["5d-worker-robots-battery-6"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["worker-robots-storage-4"] = {
+    ["5d-worker-robots-storage-4"] = {
         packs = { "electromagnetic-science-pack" },
         prerequisites = { "electromagnetic-science-pack" }
     },
-    ["weapon-shooting-speed-7"] = {
+    ["5d-weapon-shooting-speed-7"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["laser-shooting-speed-8"] = {
+    ["5d-laser-shooting-speed-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["research-speed-7"] = {
+    ["5d-research-speed-7"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["braking-force-8"] = {
+    ["5d-braking-force-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     },
-    ["inserter-capacity-bonus-8"] = {
+    ["5d-inserter-capacity-bonus-8"] = {
         packs = finalSpaceAgePacks,
         prerequisites = finalSpaceAgePacks
     }

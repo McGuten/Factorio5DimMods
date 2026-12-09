@@ -2,7 +2,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "braking-force-8",
+            name = "5d-braking-force-8",
             icons = util.technology_icon_constant_braking_force("__base__/graphics/technology/braking-force.png"),
             icon_size = 256,
             effects = {

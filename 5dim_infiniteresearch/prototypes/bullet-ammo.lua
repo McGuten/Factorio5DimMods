@@ -2,7 +2,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "weapon-shooting-speed-7",
+            name = "5d-weapon-shooting-speed-7",
             icons = util.technology_icon_constant_speed("__base__/graphics/technology/weapon-shooting-speed-1.png"),
             icon_size = 256,
             effects = {

@@ -2,7 +2,7 @@ data:extend(
     {
         {
             type = "technology",
-            name = "worker-robots-storage-4",
+            name = "5d-worker-robots-storage-4",
             icons = util.technology_icon_constant_capacity("__base__/graphics/technology/worker-robots-storage.png"),
             icon_size = 256,
             effects = {

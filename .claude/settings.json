@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./scripts/validate-factorio-profiles.py:*)",
+      "Bash(./scripts/validate-locales.py:*)",
+      "Bash(./scripts/diff-portal-releases.py:*)",
+      "Bash(./scripts/publish-5dim-mods.py)",
+      "Bash(./scripts/publish-5dim-mods.py --mods:*)",
+      "Bash(./scripts/extract-tier-overlays.py --verify:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git blame:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(sed -n:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(file:*)",
+      "Bash(unzip -l:*)",
+      "Bash(bash -n:*)",
+      "Read(~/factorio/**)"
+    ],
+    "ask": [
+      "Bash(./scripts/publish-5dim-mods.py --publish:*)",
+      "Bash(./scripts/publish-5dim-mods.py * --publish:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-checks.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

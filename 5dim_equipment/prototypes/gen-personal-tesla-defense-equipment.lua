@@ -227,7 +227,7 @@ local tiers = {
                 { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-1", "personal-laser-defense-equipment-2", "utility-science-pack" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-1", "5d-personal-laser-defense-equipment-2", "utility-science-pack" }
         }
     },
     {
@@ -246,7 +246,7 @@ local tiers = {
                 { "military-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-2", "personal-laser-defense-equipment-3" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-2", "5d-personal-laser-defense-equipment-3" }
         }
     },
     {
@@ -266,7 +266,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-3", "personal-laser-defense-equipment-4", "space-science-pack" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-3", "5d-personal-laser-defense-equipment-4", "space-science-pack" }
         }
     },
     {
@@ -286,7 +286,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-4", "personal-laser-defense-equipment-5" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-4", "5d-personal-laser-defense-equipment-5" }
         }
     },
     {
@@ -306,7 +306,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-5", "personal-laser-defense-equipment-6" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-5", "5d-personal-laser-defense-equipment-6" }
         }
     },
     {
@@ -326,7 +326,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-6", "personal-laser-defense-equipment-7" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-6", "5d-personal-laser-defense-equipment-7" }
         }
     },
     {
@@ -346,7 +346,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-7", "personal-laser-defense-equipment-8" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-7", "5d-personal-laser-defense-equipment-8" }
         }
     },
     {
@@ -366,7 +366,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-8", "personal-laser-defense-equipment-9" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-8", "5d-personal-laser-defense-equipment-9" }
         }
     },
     {
@@ -386,7 +386,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "5d-personal-tesla-defense-equipment-9", "personal-laser-defense-equipment-10" }
+            prerequisites = { "5d-personal-tesla-defense-equipment-9", "5d-personal-laser-defense-equipment-10" }
         }
     }
 }

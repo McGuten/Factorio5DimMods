@@ -97,7 +97,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-2" }
+        prerequisites = { "5d-exoskeleton-equipment-2" }
     },
     [4] = {
         basePacks = {
@@ -106,7 +106,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-3" }
+        prerequisites = { "5d-exoskeleton-equipment-3" }
     },
     [5] = {
         basePacks = {
@@ -116,7 +116,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-4", "utility-science-pack" }
+        prerequisites = { "5d-exoskeleton-equipment-4", "utility-science-pack" }
     },
     [6] = {
         basePacks = {
@@ -126,7 +126,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-5" }
+        prerequisites = { "5d-exoskeleton-equipment-5" }
     },
     [7] = {
         basePacks = {
@@ -136,7 +136,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-6" }
+        prerequisites = { "5d-exoskeleton-equipment-6" }
     },
     [8] = {
         basePacks = {
@@ -146,7 +146,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-7" }
+        prerequisites = { "5d-exoskeleton-equipment-7" }
     },
     [9] = {
         basePacks = {
@@ -156,7 +156,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-8" }
+        prerequisites = { "5d-exoskeleton-equipment-8" }
     },
     [10] = {
         basePacks = {
@@ -166,7 +166,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "exoskeleton-equipment-9" }
+        prerequisites = { "5d-exoskeleton-equipment-9" }
     }
 }
 
@@ -205,7 +205,7 @@ local tiers = {
                 { "automation-science-pack", 1 },
                 { "logistic-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-2" }
+            prerequisites = { "5d-exoskeleton-equipment-2" }
         }
     },
     {
@@ -221,7 +221,7 @@ local tiers = {
                 { "chemical-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-3" }
+            prerequisites = { "5d-exoskeleton-equipment-3" }
         }
     },
     {
@@ -237,7 +237,7 @@ local tiers = {
                 { "chemical-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-4" }
+            prerequisites = { "5d-exoskeleton-equipment-4" }
         }
     },
     {
@@ -253,7 +253,7 @@ local tiers = {
                 { "chemical-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-5" }
+            prerequisites = { "5d-exoskeleton-equipment-5" }
         }
     },
     {
@@ -269,7 +269,7 @@ local tiers = {
                 { "chemical-science-pack", 1 },
                 { "utility-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-6" }
+            prerequisites = { "5d-exoskeleton-equipment-6" }
         }
     },
     {
@@ -286,7 +286,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-7" }
+            prerequisites = { "5d-exoskeleton-equipment-7" }
         }
     },
     {
@@ -303,7 +303,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-8" }
+            prerequisites = { "5d-exoskeleton-equipment-8" }
         }
     },
     {
@@ -320,7 +320,7 @@ local tiers = {
                 { "utility-science-pack", 1 },
                 { "space-science-pack", 1 }
             },
-            prerequisites = { "exoskeleton-equipment-9" }
+            prerequisites = { "5d-exoskeleton-equipment-9" }
         }
     }
 }

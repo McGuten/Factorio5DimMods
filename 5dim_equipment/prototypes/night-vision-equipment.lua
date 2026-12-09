@@ -94,7 +94,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "night-vision-equipment-2" }
+        prerequisites = { "5d-night-vision-equipment-2" }
     },
     [4] = {
         basePacks = {
@@ -258,7 +258,7 @@ for i = 2, 2 do
     local prerequisites = copyPrerequisites(tc.prerequisites)
     addPrerequisiteIfMissing(prerequisites, getNightVisionDeltaPrerequisite(i))
 
-    tech.name = "night-vision-equipment-" .. i
+    tech.name = "5d-night-vision-equipment-" .. i
     tech.unit.count = CostCalculator.calculateMachineTechCount(config.baseTechCount, i)
     tech.unit.ingredients = CostCalculator.getTechPacks(tc.basePacks, i, {
         spaceAgePackOverrides = nightVisionSpaceAgeSciencePacks,

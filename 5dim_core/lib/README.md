@@ -172,7 +172,7 @@ When adding a new `lib/<domain>/generation-<entity>.lua`:
 4. Read tech counts from `RecipeTemplates.baseTechCounts` when there is a
    suitable entry; add a new entry to `templates/<domain>.lua` otherwise.
 5. **Do not** set `localised_name` / `localised_description` inline. Names live in
-   the mod's `locale/en/*.cfg` (see [.github/instructions/5dim-locales.instructions.md](../../../.github/instructions/5dim-locales.instructions.md)).
+   the mod's `locale/en/*.cfg` (see [.claude/rules/locales.md](../../.claude/rules/locales.md)).
    The only legitimate inline assignment is `prototype.localised_* = nil` to force
    a fresh locale lookup after a `table.deepcopy`.
 6. Hook into `data.lua` / `data-updates.lua` of the calling mod via `require`.
@@ -182,8 +182,9 @@ When adding a new `lib/<domain>/generation-<entity>.lua`:
 
 ## 6. Related references
 
-- [mods/README.md](../../README.md) — module list, external dependencies.
-- [.github/copilot-instructions.md](../../../.github/copilot-instructions.md) — repo-wide rules.
-- [.github/instructions/5dim-locales.instructions.md](../../../.github/instructions/5dim-locales.instructions.md) — locale workflow.
-- [doc-html/index-prototype.html](../../../doc-html/index-prototype.html) — local Factorio prototype API.
-- [doc-html/index-runtime.html](../../../doc-html/index-runtime.html) — local Factorio runtime API.
+- [README.md](../../README.md) — module list, external dependencies.
+- [CLAUDE.md](../../CLAUDE.md) — repo-wide rules.
+- [.claude/rules/locales.md](../../.claude/rules/locales.md) — locale workflow.
+- `doc-html/index-prototype.html` and `doc-html/index-runtime.html` — local
+  Factorio API reference, shipped with the game (`<workspace>/doc-html` on
+  Windows, `~/factorio/doc-html` on WSL).

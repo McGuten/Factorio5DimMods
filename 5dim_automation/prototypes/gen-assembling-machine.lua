@@ -57,7 +57,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "automation-4" }
+        prerequisites = { "5d-automation-4" }
     },
     [6] = {
         basePacks = {
@@ -66,7 +66,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "automation-5" }
+        prerequisites = { "5d-automation-5" }
     },
     [7] = {
         basePacks = {
@@ -76,7 +76,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "automation-6", "utility-science-pack" }
+        prerequisites = { "5d-automation-6", "utility-science-pack" }
     },
     [8] = {
         basePacks = {
@@ -86,7 +86,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "automation-7" }
+        prerequisites = { "5d-automation-7" }
     },
     [9] = {
         basePacks = {
@@ -96,7 +96,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "automation-8" }
+        prerequisites = { "5d-automation-8" }
     },
     [10] = {
         basePacks = {
@@ -106,7 +106,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "automation-9" }
+        prerequisites = { "5d-automation-9" }
     }
 }
 

@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-09
+  Changes:
+    - 5Dim research now has its own names, so it no longer clashes with other
+      mods that use the same names, such as Bob's mods. Research you already
+      did is kept.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-08-05
   Features:

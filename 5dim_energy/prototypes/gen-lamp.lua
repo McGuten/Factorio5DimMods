@@ -114,7 +114,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "lamp-2", "chemical-science-pack" }
+        prerequisites = { "5d-lamp-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -123,7 +123,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "lamp-3", "production-science-pack" }
+        prerequisites = { "5d-lamp-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -132,7 +132,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "lamp-4" }
+        prerequisites = { "5d-lamp-4" }
     },
     [6] = {
         basePacks = {
@@ -141,7 +141,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "lamp-5" }
+        prerequisites = { "5d-lamp-5" }
     },
     [7] = {
         basePacks = {
@@ -150,7 +150,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "lamp-6" }
+        prerequisites = { "5d-lamp-6" }
     },
     [8] = {
         basePacks = {
@@ -160,7 +160,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "lamp-7" }
+        prerequisites = { "5d-lamp-7" }
     },
     [9] = {
         basePacks = {
@@ -170,7 +170,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "lamp-8" }
+        prerequisites = { "5d-lamp-8" }
     },
     [10] = {
         basePacks = {
@@ -180,7 +180,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "lamp-9" }
+        prerequisites = { "5d-lamp-9" }
     }
 }
 

@@ -1,0 +1,31 @@
+{
+    "technology": [
+        ["electric-energy-accumulators-2", "5d-electric-energy-accumulators-2"],
+        ["electric-energy-accumulators-3", "5d-electric-energy-accumulators-3"],
+        ["electric-energy-accumulators-4", "5d-electric-energy-accumulators-4"],
+        ["electric-energy-accumulators-5", "5d-electric-energy-accumulators-5"],
+        ["electric-energy-accumulators-6", "5d-electric-energy-accumulators-6"],
+        ["electric-energy-accumulators-7", "5d-electric-energy-accumulators-7"],
+        ["electric-energy-accumulators-8", "5d-electric-energy-accumulators-8"],
+        ["electric-energy-accumulators-9", "5d-electric-energy-accumulators-9"],
+        ["electric-energy-accumulators-10", "5d-electric-energy-accumulators-10"],
+        ["lamp-2", "5d-lamp-2"],
+        ["lamp-3", "5d-lamp-3"],
+        ["lamp-4", "5d-lamp-4"],
+        ["lamp-5", "5d-lamp-5"],
+        ["lamp-6", "5d-lamp-6"],
+        ["lamp-7", "5d-lamp-7"],
+        ["lamp-8", "5d-lamp-8"],
+        ["lamp-9", "5d-lamp-9"],
+        ["lamp-10", "5d-lamp-10"],
+        ["solar-energy-2", "5d-solar-energy-2"],
+        ["solar-energy-3", "5d-solar-energy-3"],
+        ["solar-energy-4", "5d-solar-energy-4"],
+        ["solar-energy-5", "5d-solar-energy-5"],
+        ["solar-energy-6", "5d-solar-energy-6"],
+        ["solar-energy-7", "5d-solar-energy-7"],
+        ["solar-energy-8", "5d-solar-energy-8"],
+        ["solar-energy-9", "5d-solar-energy-9"],
+        ["solar-energy-10", "5d-solar-energy-10"]
+    ]
+}

@@ -2,8 +2,14 @@
 Version: 2.1.4
 Date: 2026-12-09
   Changes:
+    - 5Dim research now has its own names, so it no longer clashes with other
+      mods that use the same names, such as Bob's mods. Research you already
+      did is kept.
     - Support for Bob's Power now lives in 5Dim's Compatibility. If you play
       with Bob's mods, install it as well.
+  Bugfixes:
+    - Accumulator and solar panel research showed the name of the next tier,
+      and the last tier had no name at all.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.3
 Date: 2026-12-09

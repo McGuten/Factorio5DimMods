@@ -120,7 +120,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-2", "chemical-science-pack" }
+        prerequisites = { "5d-electric-energy-accumulators-2", "chemical-science-pack" }
     },
     [4] = {
         basePacks = {
@@ -129,7 +129,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-3", "production-science-pack" }
+        prerequisites = { "5d-electric-energy-accumulators-3", "production-science-pack" }
     },
     [5] = {
         basePacks = {
@@ -138,7 +138,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-4" }
+        prerequisites = { "5d-electric-energy-accumulators-4" }
     },
     [6] = {
         basePacks = {
@@ -147,7 +147,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-5" }
+        prerequisites = { "5d-electric-energy-accumulators-5" }
     },
     [7] = {
         basePacks = {
@@ -156,7 +156,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-6" }
+        prerequisites = { "5d-electric-energy-accumulators-6" }
     },
     [8] = {
         basePacks = {
@@ -166,7 +166,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-7" }
+        prerequisites = { "5d-electric-energy-accumulators-7" }
     },
     [9] = {
         basePacks = {
@@ -176,7 +176,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-8" }
+        prerequisites = { "5d-electric-energy-accumulators-8" }
     },
     [10] = {
         basePacks = {
@@ -186,7 +186,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "electric-energy-accumulators-9" }
+        prerequisites = { "5d-electric-energy-accumulators-9" }
     }
 }
 

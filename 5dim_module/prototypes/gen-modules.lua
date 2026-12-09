@@ -320,7 +320,7 @@ local techConfig = {
             effectivity = { "efficiency-module-3" },
             productivity = { "productivity-module-3" },
             quality = { "quality-module-3" },
-            merged = { "5d-merged-module-3", "speed-module-4", "efficiency-module-4", "productivity-module-4" }
+            merged = { "5d-merged-module-3", "5d-speed-module-4", "5d-efficiency-module-4", "5d-productivity-module-4" }
         }
     },
     [5] = {
@@ -333,11 +333,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-4" },
-            effectivity = { "efficiency-module-4" },
-            productivity = { "productivity-module-4" },
-            quality = { "quality-module-4" },
-            merged = { "5d-merged-module-4", "speed-module-5", "efficiency-module-5", "productivity-module-5" }
+            speed = { "5d-speed-module-4" },
+            effectivity = { "5d-efficiency-module-4" },
+            productivity = { "5d-productivity-module-4" },
+            quality = { "5d-quality-module-4" },
+            merged = { "5d-merged-module-4", "5d-speed-module-5", "5d-efficiency-module-5", "5d-productivity-module-5" }
         }
     },
     [6] = {
@@ -350,11 +350,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-5" },
-            effectivity = { "efficiency-module-5" },
-            productivity = { "productivity-module-5" },
-            quality = { "quality-module-5" },
-            merged = { "5d-merged-module-5", "speed-module-6", "efficiency-module-6", "productivity-module-6" }
+            speed = { "5d-speed-module-5" },
+            effectivity = { "5d-efficiency-module-5" },
+            productivity = { "5d-productivity-module-5" },
+            quality = { "5d-quality-module-5" },
+            merged = { "5d-merged-module-5", "5d-speed-module-6", "5d-efficiency-module-6", "5d-productivity-module-6" }
         }
     },
     [7] = {
@@ -367,11 +367,11 @@ local techConfig = {
             { "utility-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-6" },
-            effectivity = { "efficiency-module-6" },
-            productivity = { "productivity-module-6" },
-            quality = { "quality-module-6" },
-            merged = { "5d-merged-module-6", "speed-module-7", "efficiency-module-7", "productivity-module-7" }
+            speed = { "5d-speed-module-6" },
+            effectivity = { "5d-efficiency-module-6" },
+            productivity = { "5d-productivity-module-6" },
+            quality = { "5d-quality-module-6" },
+            merged = { "5d-merged-module-6", "5d-speed-module-7", "5d-efficiency-module-7", "5d-productivity-module-7" }
         }
     },
     [8] = {
@@ -385,11 +385,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-7" },
-            effectivity = { "efficiency-module-7" },
-            productivity = { "productivity-module-7" },
-            quality = { "quality-module-7" },
-            merged = { "5d-merged-module-7", "speed-module-8", "efficiency-module-8", "productivity-module-8" }
+            speed = { "5d-speed-module-7" },
+            effectivity = { "5d-efficiency-module-7" },
+            productivity = { "5d-productivity-module-7" },
+            quality = { "5d-quality-module-7" },
+            merged = { "5d-merged-module-7", "5d-speed-module-8", "5d-efficiency-module-8", "5d-productivity-module-8" }
         }
     },
     [9] = {
@@ -403,11 +403,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-8" },
-            effectivity = { "efficiency-module-8" },
-            productivity = { "productivity-module-8" },
-            quality = { "quality-module-8" },
-            merged = { "5d-merged-module-8", "speed-module-9", "efficiency-module-9", "productivity-module-9" }
+            speed = { "5d-speed-module-8" },
+            effectivity = { "5d-efficiency-module-8" },
+            productivity = { "5d-productivity-module-8" },
+            quality = { "5d-quality-module-8" },
+            merged = { "5d-merged-module-8", "5d-speed-module-9", "5d-efficiency-module-9", "5d-productivity-module-9" }
         }
     },
     [10] = {
@@ -421,11 +421,11 @@ local techConfig = {
             { "space-science-pack", 1 }
         },
         prerequisites = {
-            speed = { "speed-module-9" },
-            effectivity = { "efficiency-module-9" },
-            productivity = { "productivity-module-9" },
-            quality = { "quality-module-9" },
-            merged = { "5d-merged-module-9", "speed-module-10", "efficiency-module-10", "productivity-module-10" }
+            speed = { "5d-speed-module-9" },
+            effectivity = { "5d-efficiency-module-9" },
+            productivity = { "5d-productivity-module-9" },
+            quality = { "5d-quality-module-9" },
+            merged = { "5d-merged-module-9", "5d-speed-module-10", "5d-efficiency-module-10", "5d-productivity-module-10" }
         }
     }
 }

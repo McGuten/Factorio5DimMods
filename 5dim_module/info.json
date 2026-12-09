@@ -1,6 +1,6 @@
 {
     "name": "5dim_module",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "factorio_version": "2.1",
     "title": "5Dim's mod - Modules",
     "author": "5Dim",
@@ -8,7 +8,7 @@
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Push your machines further with stronger module and beacon progression.\n\rAdds more tiers of modules and beacons for faster, cleaner and more productive factory builds.\n\rRequires 5dim_core.",
     "dependencies": [
-        "5dim_core >= 2.0.42",
+        "5dim_core >= 2.1.9",
         "? quality",
         "? space-age"
     ]

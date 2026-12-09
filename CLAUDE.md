@@ -1,42 +1,45 @@
 # CLAUDE.md
 
-Guia para trabajar en este repositorio. El **proyecto real** son los mods `5dim_*`
-dentro de [mods/](mods/). Todo lo demas del workspace que los contiene es una
-instalacion de Factorio usada solo para **probar** los mods.
+Guia para trabajar en este repositorio. El proyecto son los mods `5dim_*`, su
+documentacion en [docs/](docs/) y sus scripts en [scripts/](scripts/). Todas las
+rutas de este fichero son **relativas a la raiz del repo**.
 
-## Que es y que no es el proyecto
+## Donde vive el repo
 
-- **Proyecto (editable):** [mods/](mods/) — la familia de mods `5dim_*`, su
-  documentacion en [mods/docs/](mods/docs/) y sus scripts en [mods/scripts/](mods/scripts/).
-- **Solo para probar (NO editar):** `bin/` (ejecutable de Factorio), `data/`
-  (datos vanilla), `saves/`, `config/`, `script-output/`, `temp/`, `venv/`,
-  `*.dat`, `*.log`. Sirven para cargar y validar los mods, no son codigo del proyecto.
-- `doc-html/` es la **referencia local de la API de Factorio** (prototype y
-  runtime). Consultala antes de inventar campos, tipos o comportamientos.
+Se clona en dos sitios, con el mismo contenido:
 
-## Instrucciones base ya existentes
+- **Windows:** dentro de un workspace de Factorio, como `<workspace>/mods`. El
+  resto del workspace (`bin/`, `data/`, `saves/`, `config/`, `script-output/`,
+  `temp/`, `venv/`, `*.dat`, `*.log`) es la instalacion usada para **probar** los
+  mods: no se edita.
+- **WSL:** clon propio, con el juego aparte en `~/factorio` y los mods enlazados
+  por symlink (ver [Entorno de pruebas en WSL](#entorno-de-pruebas-en-wsl)).
 
-Antes de empezar, estas fuentes mandan y no deben duplicarse aqui:
+La **referencia de la API de Factorio** (prototype y runtime) esta en
+`<workspace>/doc-html/` en Windows y en `~/factorio/doc-html/` en WSL, con
+`prototype-api.json` y `runtime-api.json`. Consultala antes de inventar campos,
+tipos o comportamientos.
 
-- [.github/copilot-instructions.md](.github/copilot-instructions.md): reglas
-  repo-wide (arquitectura, flujo, validacion, locales, badges, criterios de edicion).
-- [.github/instructions/5dim-locales.instructions.md](.github/instructions/5dim-locales.instructions.md):
-  flujo detallado de locales.
-- [mods/docs/README.md](mods/docs/README.md): indice de diseno. Empieza por
-  [mods/docs/design-guide.md](mods/docs/design-guide.md) y baja a
-  [mods/docs/design-modules.md](mods/docs/design-modules.md).
-- [mods/5dim_core/lib/README.md](mods/5dim_core/lib/README.md): referencia de
-  arquitectura de la libreria compartida (generadores, API de costes, colores de tier).
-- [mods/docs/space-age-tier-art.md](mods/docs/space-age-tier-art.md): como se cablea
-  el arte por tier de `5dim_space_age` (capa base vanilla + overlay), con las
+## Documentacion que manda
+
+- [docs/README.md](docs/README.md): indice de diseno. Empieza por
+  [docs/design-guide.md](docs/design-guide.md) y baja a
+  [docs/design-modules.md](docs/design-modules.md).
+- [5dim_core/lib/README.md](5dim_core/lib/README.md): arquitectura de la
+  libreria compartida (generadores, API de costes, colores de tier).
+- [docs/space-age-tier-art.md](docs/space-age-tier-art.md): como se cablea el
+  arte por tier de `5dim_space_age` (capa base vanilla + overlay), con las
   alternativas ya descartadas y medidas. **Leelo antes de tocar
   `5dim_space_age/graphics/` o `lib/space-age/tier-art.lua`.**
+- [.claude/rules/locales.md](.claude/rules/locales.md): flujo de locales. Se
+  carga solo al tocar un `.cfg`, pero aplica tambien si un cambio de Lua
+  necesita texto nuevo.
 
 ## Arquitectura
 
 - Familia de mods Factorio bajo el prefijo `5dim_`. `5dim_core` es la base y
   dependencia comun del resto; expone la libreria compartida en
-  [mods/5dim_core/lib/](mods/5dim_core/lib/).
+  [5dim_core/lib/](5dim_core/lib/).
 - Modulos opcionales amplian un sistema concreto (automation, battlefield, energy,
   equipment, logistic, mining, module, nuclear, resources, space_age, storage,
   trains, transport, vehicles, enemies, infiniteresearch, yeters).
@@ -56,110 +59,48 @@ Antes de empezar, estas fuentes mandan y no deben duplicarse aqui:
   `CostCalculator` / `RecipeTemplates.baseTechCounts`, nunca hardcodees multiplicadores.
 - **Nada de locale inline:** no asignar `localised_name` / `localised_description`
   en `.lua`. Los textos viven en `locale/en/*.cfg` del modulo origen y se
-  sincronizan despues con `mods/5dim_locale/locale/en/` y `en.example/`.
+  sincronizan despues con `5dim_locale/locale/en/` y `en.example/`
+  (detalle en [.claude/rules/locales.md](.claude/rules/locales.md)).
 - Diseno tiered: tiers vanilla intactos, tiers 5Dim acumulativos, cada tier
   aporta un delta visible no redundante. Reglas completas en
-  [mods/docs/design-guide.md](mods/docs/design-guide.md).
+  [docs/design-guide.md](docs/design-guide.md).
 - Cambios pequenos y locales en el modulo responsable. Compatibilidad con mods
   externos va preferentemente en `5dim_compatibility`. No mover contenido entre
   modulos ni hacer refactors amplios sin razon funcional clara.
+- Una dependencia externa nueva se declara en `info.json` y se documenta en el
+  README.
+
+## Badges de tier
+
+Marcador de icono y marcador de entidad colocada son cosas distintas: cambiar
+`icon`/`icons` no pinta nada en el mundo.
+
+- **Iconos** (item, receta, tecnologia): PNG dedicado por tier si existe; si no,
+  el helper `__5dim_core__.lib.icon-tier-badge` anade un badge pequeno sobre el
+  icono base.
+- **Entidad colocada**: overlay runtime opcional en
+  [5dim_core/control.lua](5dim_core/control.lua), configurado en
+  `5dim_core/lib/tier-marker-config.lua`.
+- Si un modulo ya trae arte propio por tier, no se le anade un segundo badge
+  salvo que el diseno lo pida.
 
 ## Control de cambios y versiones
 
 **Cada cambio funcional en un mod se cierra subiendo su version y anotando el
-changelog.** No es un paso de publicacion que se hace al final: es parte de
-terminar el cambio, en el mismo turno. Un mod tocado y sin subir version es un
-cambio que el script de publicacion marcara `SKIP` y que nunca llegara al
-usuario, sin que nada falle ni avise.
+changelog, en el mismo turno.** Un mod tocado y sin subir version sale `SKIP` en
+la publicacion y nunca llega al jugador, sin que nada falle ni avise.
 
-El alcance es **el mod que se ha tocado, y solo ese**. Cada mod se versiona y se
-publica por su cuenta: no hay version de familia ni se suben los demas por
-acompanar. Un mod con cambios ajenos pendientes **no es asunto de este cambio**;
-si los tiene, se avisa y se deja que decida quien los hizo. Una version nueva es
-un compromiso de que ese mod esta listo para publicarse, asi que subirla "porque
-si" publicaria trabajo a medias.
+- El alcance es **el mod que se ha tocado, y solo ese**. No hay version de
+  familia. Si otro mod tiene cambios ajenos pendientes, se avisa y no se toca.
+- El changelog va **en ingles** y **para jugadores**: solo lo que notan en la
+  partida, sin vocabulario tecnico.
+- Si el modulo necesita un `5dim_core` nuevo, se sube la cota en su `info.json`.
 
-Al terminar cualquier cambio, y **antes de darlo por hecho**:
-
-1. **Listar los mods que ha tocado este cambio**, no solo el principal, y
-   ninguno mas. El caso tipico de mas de uno es tocar `5dim_core` (la libreria
-   compartida) para que funcione algo de otro modulo: ahi si van los dos, porque
-   los dos se han tocado.
-2. **Comprobar si esa version ya esta publicada**, que es lo que decide si hay
-   que subirla:
-   ```bash
-   ./scripts/publish-5dim-mods.py            # dry-run: local vs portal, no envia nada
-   ```
-   Si el portal ya tiene esa version, hay que subirla; el portal **no** deja
-   reemplazar una version publicada.
-3. **Subir la version en `info.json`** (patch para correcciones y cambios
-   internos, minor para contenido nuevo) y **anadir la entrada al `changelog.txt`
-   del mod**.
-4. **Revisar las dependencias en `info.json`.** Si el cambio de un modulo
-   necesita una version nueva de `5dim_core`, hay que **subir la cota**
-   (`5dim_core >= <version nueva>`). Sin eso, quien actualice solo el modulo se
-   queda con el core viejo y la funcionalidad no aparece **sin ningun error**:
-   carga bien y no se ve.
-5. **Volver a pasar el dry-run** y comprobar que el plan incluye los mods de este
-   cambio. Que salgan otros como `SKIP` es lo normal y correcto: son mods que
-   este cambio no ha tocado.
-
-### El dry-run avisa solo
-
-No hay que fiarlo a la memoria: `publish-5dim-mods.py` compara cada mod `SKIP`
-con el commit que subio su version y avisa en la columna `Aviso` si hay ficheros
-cambiados despues. Es la red que faltaba cuando esto se colo.
-
-El aviso **sobra avisos pero no se le escapa ninguno**: git no sabe cuando se
-subio la release, asi que un mod donde se siguio trabajando entre el bump y la
-publicacion tambien sale marcado. Para confirmar o descartar, se compara contra
-el zip publicado de verdad:
-
-```bash
-./scripts/diff-portal-releases.py --mods 5dim_x --detail
-```
-
-Eso dice exactamente que ficheros difieren de la release, sin falsos positivos.
-Un `identico (solo saltos de linea)` es ruido de CRLF entre Windows y WSL, no un
-cambio: no hay nada que publicar.
-
-Ese mismo comando sirve **antes de escribir el changelog**, y conviene: una
-version publicada puede haberse quedado varias tandas atras, y entonces la
-entrada tiene que cubrir todo lo que sale, no solo el ultimo cambio.
-
-### El changelog va en ingles
-
-`changelog.txt` es texto **de cara al usuario**: lo muestran el Mod Portal y el
-juego. Se escribe **en ingles**, aunque la conversacion y la documentacion
-interna del repo esten en castellano. Se respeta el formato del fichero
-(separadores de guiones, `Version:`, `Date:` en `YYYY-MM-DD` y las secciones
-`Major Features:` / `Features:` / `Changes:` / `Bugfixes:` con dos espacios de
-indentacion y los items con cuatro).
-
-### El changelog lo lee un jugador, no un programador
-
-Un changelog **solo lleva lo que cambia para quien juega**, contado como se lo
-contarias a alguien que no ha visto el codigo. Si una frase no le dice que va a
-notar en su partida, sobra.
-
-Fuera de ahi queda **todo el vocabulario tecnico**: nombres de fichero o de
-funcion, prototipos, capas, overlays, tints, sprites, sheets, MB del mod,
-`data-updates`, refactors... Nada de explicar *como* esta hecho ni *por que* fue
-dificil; eso va en `docs/` y en los comentarios del codigo.
-
-| En vez de | Escribir |
-| --- | --- |
-| "Tier art is drawn as a recolour overlay on top of the vanilla sprite" | "Every tier now has its own colour" |
-| "Wired applyTierArt into generation-recycler.lua" | "Recyclers are coloured by tier" |
-| "Supply area values are rounded up to the next aligned distance" | "Pole coverage lines up with the tile grid, with no gaps" |
-| "Icons were 600px placeholders, now 64px" | "Sniper magazines now have proper icons" |
-
-Tampoco se cuentan los arreglos de cosas que el jugador nunca llego a ver: si el
-fallo no salio de una version publicada, no es una entrada de changelog.
-
-Si la version aun **no** esta publicada (el dry-run la marca `PUBLISH` y el
-portal no tiene ninguna), no se sube: se anade la entrada a la seccion de esa
-version, que todavia se puede reescribir entera.
+El procedimiento completo (dry-run, diff contra el portal, formato del
+changelog, ejemplos) esta en la skill **`/cerrar-cambio`**
+([.claude/skills/cerrar-cambio/SKILL.md](.claude/skills/cerrar-cambio/SKILL.md)).
+Un hook al terminar cada turno avisa si queda un mod con cambios sin version o
+con locales desincronizados.
 
 ## Commits
 
@@ -216,11 +157,6 @@ Detalle de comandos y perfiles en [docs/comandos.md](docs/comandos.md)
 y [docs/validation-smoke-tests.md](docs/validation-smoke-tests.md).
 
 ## Entorno de pruebas en WSL
-
-Este repositorio se clona en dos sitios: dentro del workspace de Windows descrito
-arriba (`<workspace>\mods`) y en un clon propio de WSL, donde los `5dim_*` cuelgan
-**de la raiz del repo**, no de `mods/`, y no existen `bin/`, `data/`, `config/` ni
-`doc-html/`.
 
 Desde WSL hay una instalacion propia de Factorio en `~/factorio` (fuera del repo)
 con los mods enlazados por symlink. Para probar los cambios en el juego:

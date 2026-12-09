@@ -110,23 +110,25 @@ def discover_mods(
     return mods
 
 
-def get_portal_versions(names: list[str]) -> dict[str, str]:
-    """Latest published version per mod, for the mods that exist on the portal."""
+def get_portal_versions(names: list[str]) -> dict[str, tuple[str, str | None]]:
+    """Latest published version per mod, with its upload time (ISO 8601).
+
+    Only mods that exist on the portal are returned.
+    """
     query = "&".join(f"namelist={urllib.parse.quote(name)}" for name in names)
     url = f"{PORTAL_API}?page_size=max&{query}"
 
     with urllib.request.urlopen(url, timeout=60) as response:
         payload = json.loads(response.read().decode("utf-8"))
 
-    versions: dict[str, str] = {}
+    versions: dict[str, tuple[str, str | None]] = {}
     for result in payload.get("results", []):
-        latest = (result.get("latest_release") or {}).get("version")
-        if not latest:
-            releases = [r.get("version") for r in result.get("releases") or []]
-            releases = [r for r in releases if r]
-            latest = max(releases, key=parse_version) if releases else None
-        if latest:
-            versions[result["name"]] = latest
+        releases = [r for r in result.get("releases") or [] if r.get("version")]
+        latest = result.get("latest_release") or (
+            max(releases, key=lambda r: parse_version(r["version"])) if releases else None
+        )
+        if latest and latest.get("version"):
+            versions[result["name"]] = (latest["version"], latest.get("released_at"))
     return versions
 
 
@@ -157,7 +159,7 @@ def version_in_blob(blob: str | None) -> str | None:
         return None
 
 
-def check_unversioned_changes(mod: LocalMod) -> str:
+def check_unversioned_changes(mod: LocalMod, released_at: str | None) -> str:
     """Warn when a mod has been edited but its version was never bumped.
 
     This is the failure this whole script cannot otherwise catch: a touched mod
@@ -165,11 +167,13 @@ def check_unversioned_changes(mod: LocalMod) -> str:
     reaches anyone, with nothing failing and nothing warning.  So the check is
     here, where the plan is printed, and not left to whoever remembers.
 
-    The reference is the commit that set the *current* version, so the check
-    **over-warns but never misses**: any content change after that commit is
-    flagged, including work that was committed after the bump and published
-    anyway.  Git cannot know when the upload happened.  Confirm a warning with
-    `diff-portal-releases.py`, which compares against the published zip itself.
+    The reference is the later of two commits: the one that set the *current*
+    version, and the last one committed before the portal received that
+    version (`released_at`).  A version is often bumped first and uploaded
+    days later, and what was committed in between is already published.  The
+    check still **over-warns rather than misses**: work uploaded from an
+    uncommitted tree and committed afterwards is flagged.  Confirm a warning
+    with `diff-portal-releases.py`, which compares against the published zip.
 
     A bump that is not committed yet counts as done -- that is the normal state
     while a change is still in progress.
@@ -202,12 +206,19 @@ def check_unversioned_changes(mod: LocalMod) -> str:
         # No commit carries this version: the bump is still uncommitted.
         return ""
 
-    committed = (git(repo, "diff", "--name-only", f"{bump}..HEAD", "--", relative) or "").split()
+    reference = bump
+    if released_at:
+        uploaded = (git(repo, "rev-list", "-1", f"--before={released_at}", "HEAD") or "").strip()
+        # Solo si es posterior al bump: un commit anterior no puede llevar esta version.
+        if uploaded and git(repo, "merge-base", "--is-ancestor", bump, uploaded) is not None:
+            reference = uploaded
+
+    committed = (git(repo, "diff", "--name-only", f"{reference}..HEAD", "--", relative) or "").split()
     pending = [line[3:] for line in (git(repo, "status", "--porcelain", "--", relative) or "").splitlines()]
 
     changed = {path for path in committed + pending if counts_as_drift(path)}
     if changed:
-        return f"{len(changed)} fichero(s) cambiados tras el bump: revisar"
+        return f"{len(changed)} fichero(s) cambiados tras la publicacion: revisar"
     return ""
 
 
@@ -395,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
 
     plan: list[PlanEntry] = []
     for mod in mods:
-        portal_version = portal_versions.get(mod.name)
+        portal_version, released_at = portal_versions.get(mod.name, (None, None))
         if portal_version is None:
             action = "PUBLISH"
         elif parse_version(mod.version) > parse_version(portal_version):
@@ -408,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
             # Solo tiene sentido cuando local y portal coinciden: si el mod se ha
             # tocado, esa version ya publicada no puede reemplazarse y el cambio
             # se quedaria fuera sin que nada fallara.
-            warning = check_unversioned_changes(mod)
+            warning = check_unversioned_changes(mod, released_at)
 
         plan.append(PlanEntry(mod, portal_version, action, warning))
 

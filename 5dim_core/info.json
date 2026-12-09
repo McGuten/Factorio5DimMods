@@ -1,11 +1,11 @@
 {
     "name": "5dim_core",
-    "version": "2.1.8",
+    "version": "2.1.9",
     "factorio_version": "2.1",
     "title": "5Dim's mod - Core",
     "author": "5Dim",
     "contact": "https://github.com/McGuten/Factorio5DimMods/issues",
     "homepage": "https://mods.factorio.com/user/McGuten",
-    "description": "Start every 5Dim setup on a clean, organized foundation.\n\rRequired base module for the whole 5Dim suite, with shared systems and cleaner item organization.\n\rInstall this first before any other 5Dim module.",
+    "description": "Start every 5Dim setup on a clean, organized foundation.\n\rRequired base module for the whole 5Dim suite, with shared systems and cleaner item organization.\n\rInstall this first before any other 5Dim module.\n\rPlaying with Bob's mods? Also install 5Dim's mod - Compatibility.",
     "dependencies": ["base >= 2.0.0", "? space-age >= 2.0.0"]
 }

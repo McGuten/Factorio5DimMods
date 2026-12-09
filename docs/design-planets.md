@@ -2,7 +2,7 @@
 
 Mapa global por superficie de la progresion Space Age en 5Dim.
 
-- Sintetiza los docs transversales de mods/docs para dar una vista transversal por planeta.
+- Sintetiza los docs transversales de docs/ para dar una vista transversal por planeta.
 - Una familia puede aparecer en varias superficies si su ruta SA cruza varios planetas.
 - En 5dim_space_age se listan bloques nativos de superficie y familias especiales de orbita o gravedad cero, no una sola curva lineal comun.
 

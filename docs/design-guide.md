@@ -28,9 +28,9 @@ Usar esta prioridad:
    una implementacion equivalente.
 
 Referencias principales:
-- mods/5dim_core/lib/costs/templates/space-age.lua
-- mods/5dim_core/lib/costs/
-- mods/5dim_*/prototypes/
+- 5dim_core/lib/costs/templates/space-age.lua
+- 5dim_core/lib/costs/
+- 5dim_*/prototypes/
 - [design-modules.md](design-modules.md)
 - [design-resources.md](design-resources.md)
 - [design-planets.md](design-planets.md)
@@ -41,7 +41,7 @@ Referencias principales:
 
 Cuando tengas que revisar una familia o preparar un cambio:
 
-1. Identifica el modulo responsable en mods/5dim_*.
+1. Identifica el modulo responsable en 5dim_*.
 2. Decide si la familia es una extension vanilla, una familia 100% 5Dim o una
    familia upgrade de otra base.
 3. Usa [design-modules.md](design-modules.md) para ver bloques,
@@ -207,7 +207,7 @@ Si solo necesitas una respuesta rapida:
 - Que planeta deberia entrar y por que: [design-planets.md](design-planets.md)
 - En que tiers concretos entra una superficie: [design-planets-detailed.md](design-planets-detailed.md)
 - Como se encadena una familia upgrade: [design-upgrades.md](design-upgrades.md)
-- Que hace hoy el repo de verdad: mods/5dim_core/lib/costs/ y mods/5dim_*/prototypes/
+- Que hace hoy el repo de verdad: 5dim_core/lib/costs/ y 5dim_*/prototypes/
 
 ## Estado De Las Matrices Por Modulo
 

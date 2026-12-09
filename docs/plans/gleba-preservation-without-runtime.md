@@ -235,14 +235,14 @@ Prioridad delicada:
 
 Archivos probables si se implementa:
 
-- `mods/5dim_space_age/prototypes/gen-bio-stabilizer.lua`
-- `mods/5dim_space_age/prototypes/gen-bio-stabilization-recipes.lua`
-- `mods/5dim_space_age/data.lua`
-- `mods/5dim_core/lib/costs/templates/space-age.lua`
-- `mods/5dim_space_age/locale/en/locale.cfg`
-- `mods/5dim_space_age/locale/es/locale.cfg`
-- `mods/5dim_locale/locale/en/5dim_space_age.cfg`
-- `mods/5dim_locale/locale/en.example/5dim_space_age.cfg`
+- `5dim_space_age/prototypes/gen-bio-stabilizer.lua`
+- `5dim_space_age/prototypes/gen-bio-stabilization-recipes.lua`
+- `5dim_space_age/data.lua`
+- `5dim_core/lib/costs/templates/space-age.lua`
+- `5dim_space_age/locale/en/locale.cfg`
+- `5dim_space_age/locale/es/locale.cfg`
+- `5dim_locale/locale/en/5dim_space_age.cfg`
+- `5dim_locale/locale/en.example/5dim_space_age.cfg`
 
 No deberia requerir:
 

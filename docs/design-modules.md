@@ -12,8 +12,8 @@ Objetivo:
 
 Este archivo no sustituye a los prototipos.
 
-- La implementacion actual sigue viviendo en mods/5dim_core/lib/costs/ y en
-  mods/5dim_*/prototypes/.
+- La implementacion actual sigue viviendo en 5dim_core/lib/costs/ y en
+  5dim_*/prototypes/.
 - Este documento conserva reglas de lectura y estructura por modulo.
 
 ## 5dim_automation

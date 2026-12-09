@@ -75,7 +75,7 @@ Lectura de balance:
 
 ## Recetas objetivo
 
-Crear `Templates.spacePlatformStarterPack` en `mods/5dim_core/lib/costs/templates/space-age.lua`.
+Crear `Templates.spacePlatformStarterPack` en `5dim_core/lib/costs/templates/space-age.lua`.
 
 Reglas:
 
@@ -124,7 +124,7 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
 
 ## Archivos a tocar
 
-### `mods/5dim_space_age`
+### `5dim_space_age`
 
 - Crear `prototypes/gen-space-platform-starter-pack.lua`.
 - Anadir `require("prototypes.gen-space-platform-starter-pack")` en el bloque orbital de `data.lua`.
@@ -140,7 +140,7 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
   - `stack_size = 1`
   - `subgroup = "orbit-platform"`
 
-### `mods/5dim_core`
+### `5dim_core`
 
 - Anadir `Templates.spacePlatformStarterPack` en `lib/costs/templates/space-age.lua`.
 - Revisar `prototypes/item-sort-changes.lua` solo si hace falta reforzar ordenacion del pack vanilla y de los nuevos tiers.
@@ -149,8 +149,8 @@ Antes de implementar, confirmar los IDs exactos de tecnologias en `data.raw.tech
 
 - Actualizar locale base en ingles dentro del modulo origen.
 - Sincronizar despues con:
-  - `mods/5dim_locale/locale/en/space_age.cfg`
-  - `mods/5dim_locale/locale/en.example/space_age.cfg`
+  - `5dim_locale/locale/en/space_age.cfg`
+  - `5dim_locale/locale/en.example/space_age.cfg`
 - Anadir traducciones espanolas si se mantiene el estado actual del modulo.
 - No usar `localised_name` ni `localised_description` inline en Lua.
 

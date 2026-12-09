@@ -41,7 +41,7 @@ UPLOAD_API = "https://mods.factorio.com/api/v2/mods"
 NEW_MOD_LICENSE = "default_mit"
 NEW_MOD_SOURCE_URL = "https://github.com/McGuten/Factorio5DimMods"
 
-ALWAYS_EXCLUDED_MODS = ("5dim_decoration", "5dim_dev", "5dim_compatibility")
+ALWAYS_EXCLUDED_MODS = ("5dim_decoration", "5dim_dev")
 
 # Content that must never end up inside a published zip. '*.zip' matters: mod
 # folders accumulate old releases worth hundreds of MB, and without this filter

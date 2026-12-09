@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.8
+Date: 2026-12-09
+  Bugfixes:
+    - Higher tier tanks now brake harder with each tier, instead of all braking
+      like the vanilla tank.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.7
 Date: 2026-12-09
   Bugfixes:

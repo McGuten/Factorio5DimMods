@@ -3,6 +3,7 @@
 -------------------------------------------------------------------------------
 
 local TierBadgeIcons = require("__5dim_core__.lib.icon-tier-badge")
+local util = require("util")
 
 function genTank(inputs)
     local tierNumber = tonumber(inputs.number) or 1
@@ -50,7 +51,10 @@ function genTank(inputs)
     entity.fast_replaceable_group = "tank"
     entity.max_health = inputs.health
     entity.consumption = inputs.consumption
-    entity.braking_power = inputs.brakingPower
+    -- 2.0 solo lee braking_force; vanilla usa la potencia en W / 60 (800kW -> 800000 / 60)
+    if inputs.brakingPower then
+        entity.braking_force = util.parse_energy(inputs.brakingPower)
+    end
 
     -- Update resistances
     if inputs.resistances then

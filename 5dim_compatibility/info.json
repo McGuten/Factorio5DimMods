@@ -8,7 +8,7 @@
     "homepage": "https://mods.factorio.com/user/McGuten",
     "description": "Keep mixed modpacks cleaner and easier to navigate.\n\rOrganizes supported third-party mod content into the 5Dim tab structure for easier browsing.\n\rRequires 5dim_core and shines in larger modpacks.\n\rNeeded if you play 5Dim together with Bob's mods.",
     "dependencies": [
-        "5dim_core >= 2.1.8",
+        "5dim_core >= 2.1.9",
         "? Krastorio2",
         "? space-exploration",
         "? boblibrary",

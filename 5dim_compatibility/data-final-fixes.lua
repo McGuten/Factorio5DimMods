@@ -44,7 +44,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-04",
                 groundBelt30 = "5d-underground-belt-30-04",
                 groundBelt50 = "5d-underground-belt-50-04",
-                technology = "logistics-4",
+                technology = "5d-logistics-4",
                 order = "d"
             })
             -- rgba(76,216,69,255)
@@ -59,7 +59,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-05",
                 groundBelt30 = "5d-underground-belt-30-05",
                 groundBelt50 = "5d-underground-belt-50-05",
-                technology = "logistics-5",
+                technology = "5d-logistics-5",
                 order = "d"
             })
             -- rgba(119,79,53,255)
@@ -74,7 +74,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-06",
                 groundBelt30 = "5d-underground-belt-30-06",
                 groundBelt50 = "5d-underground-belt-50-06",
-                technology = "logistics-6",
+                technology = "5d-logistics-6",
                 order = "d"
             })
             -- rgba(112,54,151,255)
@@ -89,7 +89,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-07",
                 groundBelt30 = "5d-underground-belt-30-07",
                 groundBelt50 = "5d-underground-belt-50-07",
-                technology = "logistics-7",
+                technology = "5d-logistics-7",
                 order = "d"
 
             })
@@ -105,7 +105,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-08",
                 groundBelt30 = "5d-underground-belt-30-08",
                 groundBelt50 = "5d-underground-belt-50-08",
-                technology = "logistics-8",
+                technology = "5d-logistics-8",
                 order = "d"
             })
             -- rgba(206,99,1,255)
@@ -120,7 +120,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-09",
                 groundBelt30 = "5d-underground-belt-30-09",
                 groundBelt50 = "5d-underground-belt-50-09",
-                technology = "logistics-9",
+                technology = "5d-logistics-9",
                 order = "d"
             })
             -- rgba(75,77,235,255)
@@ -135,7 +135,7 @@ if mods["deadlock-beltboxes-loaders"] then
                 splitter = "5d-splitter-10",
                 groundBelt30 = "5d-underground-belt-30-10",
                 groundBelt50 = "5d-underground-belt-50-10",
-                technology = "logistics-10",
+                technology = "5d-logistics-10",
                 order = "d"
             })
         end

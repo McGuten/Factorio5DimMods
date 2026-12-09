@@ -135,19 +135,29 @@ mkdir -p "$MODS_DIR"
 # imprescindible: los cambios de arte eliminan ficheros, y sin borrarlos el mod
 # se queda con PNG viejos y con un peso que no corresponde.
 if [[ $SYNC -eq 1 ]]; then
+    # Copiar a /mnt/<unidad> es lento (decenas de segundos en total): se muestra
+    # el progreso por mod para que no parezca colgado, sobre todo cuando lo
+    # lanza VS Code como preLaunchTask y no hay otra salida en pantalla.
+    infos=("$REPO_ROOT"/5dim_*/info.json)
+    [[ -e "${infos[0]}" ]] || infos=()
+    total=${#infos[@]}
     synced=0
-    for info in "$REPO_ROOT"/5dim_*/info.json; do
+    sync_start=$SECONDS
+    log "Sincronizando $total mods en $MODS_DIR..."
+    for info in "${infos[@]}"; do
         mod_dir="$(dirname -- "$info")"
         mod="$(basename -- "$mod_dir")"
+        mod_start=$SECONDS
         rsync -a --delete --exclude '.git' -- "$mod_dir/" "$MODS_DIR/$mod/"
         synced=$((synced + 1))
+        log "  [$synced/$total] $mod ($((SECONDS - mod_start)) s)"
     done
 
     if [[ $synced -eq 0 ]]; then
         echo "No se ha encontrado ningun 5dim_*/info.json en $REPO_ROOT" >&2
         exit 1
     fi
-    log "Sincronizados $synced mods en $MODS_DIR"
+    log "Sincronizados $synced mods en $MODS_DIR en $((SECONDS - sync_start)) s"
 
     # mod-list.json es del juego, no del repo, asi que solo se corrigen las dos
     # entradas que impiden cargar. El resto de la seleccion es del usuario.

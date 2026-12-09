@@ -9,7 +9,7 @@ local ICON_PATH = "__5dim_quality__/graphics/icons/"
 local ICON_SIZE = 64
 local hasCryogenicScience = data.raw["tool"] and data.raw["tool"]["cryogenic-science-pack"]
 local hasPromethiumScience = data.raw["tool"] and data.raw["tool"]["promethium-science-pack"]
-local hasYetersDiscovery = data.raw["technology"] and data.raw["technology"]["yeters-discovery"]
+local hasYetersDiscovery = data.raw["technology"] and data.raw["technology"]["5d-yeters-discovery"]
 
 local aquiloScienceIngredients = {
     { "automation-science-pack", 1 },
@@ -170,5 +170,5 @@ data:extend({
 })
 
 if hasYetersDiscovery then
-    appendPrerequisite(data.raw["technology"]["5d-mythic-quality"], "yeters-discovery")
+    appendPrerequisite(data.raw["technology"]["5d-mythic-quality"], "5d-yeters-discovery")
 end

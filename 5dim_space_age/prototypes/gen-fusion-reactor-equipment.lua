@@ -93,35 +93,35 @@ local techConfig = {
     },
     [3] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-2" }
+        prerequisites = { "5d-fusion-reactor-equipment-2" }
     },
     [4] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-3" }
+        prerequisites = { "5d-fusion-reactor-equipment-3" }
     },
     [5] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-4" }
+        prerequisites = { "5d-fusion-reactor-equipment-4" }
     },
     [6] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-5" }
+        prerequisites = { "5d-fusion-reactor-equipment-5" }
     },
     [7] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-6" }
+        prerequisites = { "5d-fusion-reactor-equipment-6" }
     },
     [8] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-7" }
+        prerequisites = { "5d-fusion-reactor-equipment-7" }
     },
     [9] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-8" }
+        prerequisites = { "5d-fusion-reactor-equipment-8" }
     },
     [10] = {
         basePacks = fusionEquipmentBasePacks,
-        prerequisites = { "fusion-reactor-equipment-9" }
+        prerequisites = { "5d-fusion-reactor-equipment-9" }
     }
 }
 

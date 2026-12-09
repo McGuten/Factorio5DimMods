@@ -11,24 +11,26 @@ ciclo: no hay paso de copia ni de empaquetado.
 
 | | Windows (`<workspace>`) | WSL (`~/factorio`) |
 | --- | --- | --- |
-| Que es | Workspace completo: juego, `doc-html/`, `config/`, saves y el repo dentro de `mods/` | Solo el juego, autocontenido |
-| Repo | `<workspace>\mods` | Un clon aparte, con los `5dim_*` colgando de la raiz |
-| Mods | La propia carpeta del repo es la carpeta de mods | Symlinks a las carpetas del repo |
+| Que es | Instalacion del juego con `doc-html/`, `config/` y saves | Solo el juego, autocontenido |
+| Repo | No hay: no es un repositorio | El unico clon, con los `5dim_*` colgando de la raiz |
+| Mods | Copias que hace `run-factorio-windows.sh` en `<workspace>\mods` | Symlinks a las carpetas del repo |
 | Render | GPU real (Direct3D) | Por software (`llvmpipe`), va a tirones |
 | Para que | `doc-html/`, y **jugar o revisar arte en movimiento** | Editar, validar, publicar y comprobaciones rapidas |
 
 Aunque el juego de Windows sea el bueno para mirar, **el ciclo de trabajo entero
-se conduce desde WSL**: `run-factorio-windows.sh` sincroniza los mods del clon de
-WSL en el de Windows y arranca su `.exe` por la interop, sin salir de la terminal
-ni del editor.
+se conduce desde WSL**: `run-factorio-windows.sh` copia los mods del repo a la
+carpeta de mods de Windows y arranca su `.exe` por la interop, sin salir de la
+terminal ni del editor.
 
-Los dos son clones del mismo repositorio de GitHub, y **ningun script depende ya
-de PowerShell**: validacion (`validate-factorio-profiles.py`,
+El repo solo vive en WSL. En Windows no hay clon ni se edita nada: lo que hay en
+`<workspace>\mods` es una copia que se sobrescribe en cada sincronizacion.
+**Ningun script depende de PowerShell**: validacion (`validate-factorio-profiles.py`,
 `validate-locales.py`) y publicacion (`publish-5dim-mods.py`) son Python
 multiplataforma y localizan Factorio solos, asi que el ciclo completo se puede
 hacer desde WSL.
 
-`doc-html/` (referencia local de la API) sigue estando solo en Windows.
+La referencia local de la API viene con el juego: `~/factorio/doc-html/`
+(`prototype-api.json` y `runtime-api.json`).
 
 ## Layout de la instalacion
 
@@ -145,9 +147,8 @@ vaya tras `--` se pasa al juego:
 Dos cosas que hace y conviene saber:
 
 - **Copia carpeta a carpeta, nunca el `mods/` entero.** En el workspace de Windows
-  ese directorio es a la vez el clon de git y la carpeta de mods, con los zips de
-  terceros, `mod-list.json`, `mod-settings.dat` y el propio `.git` dentro. Nada de
-  eso se toca.
+  ese directorio tiene tambien los zips de terceros, `mod-list.json` y
+  `mod-settings.dat`. Nada de eso se toca.
 - **Dentro de cada mod si borra lo que sobra** (`rsync --delete`). Es
   imprescindible: los cambios de arte eliminan ficheros, y una copia sin borrado
   dejaria PNG viejos y el mod seguiria pesando lo que no debe.

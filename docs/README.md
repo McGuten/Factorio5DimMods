@@ -21,6 +21,10 @@ Punto de entrada corto para la documentacion activa de 5Dim.
 - [validation-smoke-tests.md](validation-smoke-tests.md): perfiles, artefactos y uso del runner local de validacion (Python, WSL y Windows).
 - [entorno-wsl-factorio.md](entorno-wsl-factorio.md): instalacion de Factorio en WSL para abrir el juego con los mods del repo.
 
+## Textos De Cara Al Jugador
+
+- [escribir-para-jugadores.md](escribir-para-jugadores.md): como escribir changelogs, anuncios y respuestas en Discord sin que suenen a texto generado.
+
 ## Planes
 
 - [plans/](plans/): ideas y diseno futuro que aun no son fuente de verdad del comportamiento actual.

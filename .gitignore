@@ -13,6 +13,7 @@
 # agentes, hooks y settings.json) si se versiona.
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+.claude/discord-triage.json
 # Configuracion del analizador de Lua (EmmyLua), generada por el editor.
 .luarc.json
 *.zip

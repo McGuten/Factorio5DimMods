@@ -56,7 +56,7 @@ local tierConfig = {
 
 local techConfig = {
     [2] = {
-        techName = "gun-turret-2",
+        techName = "5d-gun-turret-2",
         countMultiplier = 1,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -66,17 +66,17 @@ local techConfig = {
         prerequisites = { "gun-turret", "military-science-pack" }
     },
     [3] = {
-        techName = "gun-turret-3",
+        techName = "5d-gun-turret-3",
         countMultiplier = 2,
         basePacks = {
             { "automation-science-pack", 1 },
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-2" }
+        prerequisites = { "5d-gun-turret-2" }
     },
     [4] = {
-        techName = "gun-turret-4",
+        techName = "5d-gun-turret-4",
         countMultiplier = 3,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -84,10 +84,10 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-3", "chemical-science-pack" }
+        prerequisites = { "5d-gun-turret-3", "chemical-science-pack" }
     },
     [5] = {
-        techName = "gun-turret-5",
+        techName = "5d-gun-turret-5",
         countMultiplier = 4,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -96,10 +96,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-4", "production-science-pack" }
+        prerequisites = { "5d-gun-turret-4", "production-science-pack" }
     },
     [6] = {
-        techName = "gun-turret-6",
+        techName = "5d-gun-turret-6",
         countMultiplier = 5,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -108,10 +108,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-5" }
+        prerequisites = { "5d-gun-turret-5" }
     },
     [7] = {
-        techName = "gun-turret-7",
+        techName = "5d-gun-turret-7",
         countMultiplier = 6,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -120,10 +120,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-6" }
+        prerequisites = { "5d-gun-turret-6" }
     },
     [8] = {
-        techName = "gun-turret-8",
+        techName = "5d-gun-turret-8",
         countMultiplier = 7,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -133,10 +133,10 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-7", "utility-science-pack" }
+        prerequisites = { "5d-gun-turret-7", "utility-science-pack" }
     },
     [9] = {
-        techName = "gun-turret-9",
+        techName = "5d-gun-turret-9",
         countMultiplier = 8,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -146,10 +146,10 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-8" }
+        prerequisites = { "5d-gun-turret-8" }
     },
     [10] = {
-        techName = "gun-turret-10",
+        techName = "5d-gun-turret-10",
         countMultiplier = 9,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -159,7 +159,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gun-turret-9" }
+        prerequisites = { "5d-gun-turret-9" }
     }
 }
 

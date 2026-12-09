@@ -62,7 +62,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-2" }
+        prerequisites = { "5d-flamethrower-2" }
     },
     [4] = {
         techName = 4,
@@ -72,7 +72,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-3" }
+        prerequisites = { "5d-flamethrower-3" }
     },
     [5] = {
         techName = 5,
@@ -83,7 +83,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-4", "chemical-science-pack" }
+        prerequisites = { "5d-flamethrower-4", "chemical-science-pack" }
     },
     [6] = {
         techName = 6,
@@ -95,7 +95,7 @@ local techConfig = {
             { "chemical-science-pack", 1 }
             ,{ "production-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-5" }
+        prerequisites = { "5d-flamethrower-5" }
     },
     [7] = {
         techName = 7,
@@ -107,7 +107,7 @@ local techConfig = {
             { "chemical-science-pack", 1 }
             ,{ "production-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-6" }
+        prerequisites = { "5d-flamethrower-6" }
     },
     [8] = {
         techName = 8,
@@ -119,7 +119,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-7", "utility-science-pack" }
+        prerequisites = { "5d-flamethrower-7", "utility-science-pack" }
     },
     [9] = {
         techName = 9,
@@ -131,7 +131,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-8" }
+        prerequisites = { "5d-flamethrower-8" }
     },
     [10] = {
         techName = 10,
@@ -143,7 +143,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "flamethrower-9" }
+        prerequisites = { "5d-flamethrower-9" }
     }
 }
 

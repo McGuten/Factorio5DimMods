@@ -61,7 +61,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-2" }
+        prerequisites = { "5d-stone-wall-2" }
     },
     [4] = {
         count = 1000,
@@ -70,7 +70,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-3" }
+        prerequisites = { "5d-stone-wall-3" }
     },
     [5] = {
         count = 1250,
@@ -80,7 +80,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-4", "production-science-pack" }
+        prerequisites = { "5d-stone-wall-4", "production-science-pack" }
     },
     [6] = {
         count = 1500,
@@ -90,7 +90,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-5" }
+        prerequisites = { "5d-stone-wall-5" }
     },
     [7] = {
         count = 1750,
@@ -100,7 +100,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-6" }
+        prerequisites = { "5d-stone-wall-6" }
     },
     [8] = {
         count = 2000,
@@ -111,7 +111,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-7", "utility-science-pack" }
+        prerequisites = { "5d-stone-wall-7", "utility-science-pack" }
     },
     [9] = {
         count = 2250,
@@ -122,7 +122,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-8" }
+        prerequisites = { "5d-stone-wall-8" }
     },
     [10] = {
         count = 2500,
@@ -133,7 +133,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "stone-wall-9" }
+        prerequisites = { "5d-stone-wall-9" }
     }
 }
 

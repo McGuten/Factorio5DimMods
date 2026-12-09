@@ -59,7 +59,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "radar-2" }
+        prerequisites = { "5d-radar-2" }
     },
     [4] = {
         countMultiplier = 3,
@@ -68,7 +68,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "radar-3" }
+        prerequisites = { "5d-radar-3" }
     },
     [5] = {
         countMultiplier = 4,
@@ -78,7 +78,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "radar-4", "production-science-pack" }
+        prerequisites = { "5d-radar-4", "production-science-pack" }
     },
     [6] = {
         countMultiplier = 5,
@@ -88,7 +88,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "radar-5" }
+        prerequisites = { "5d-radar-5" }
     },
     [7] = {
         countMultiplier = 6,
@@ -98,7 +98,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "radar-6" }
+        prerequisites = { "5d-radar-6" }
     },
     [8] = {
         countMultiplier = 7,
@@ -109,7 +109,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "radar-7", "utility-science-pack" }
+        prerequisites = { "5d-radar-7", "utility-science-pack" }
     },
     [9] = {
         countMultiplier = 8,
@@ -120,7 +120,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "radar-8" }
+        prerequisites = { "5d-radar-8" }
     },
     [10] = {
         countMultiplier = 9,
@@ -131,7 +131,7 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "radar-9" }
+        prerequisites = { "5d-radar-9" }
     }
 }
 

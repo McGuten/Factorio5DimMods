@@ -47,7 +47,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "gate", "stone-wall-2" }
+        prerequisites = { "gate", "5d-stone-wall-2" }
     },
     [3] = {
         countMultiplier = 2,
@@ -56,7 +56,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "gate-2", "stone-wall-3" }
+        prerequisites = { "5d-gate-2", "5d-stone-wall-3" }
     },
     [4] = {
         countMultiplier = 3,
@@ -65,7 +65,7 @@ local techConfig = {
             { "logistic-science-pack", 1 },
             { "military-science-pack", 1 }
         },
-        prerequisites = { "gate-3", "stone-wall-4" }
+        prerequisites = { "5d-gate-3", "5d-stone-wall-4" }
     },
     [5] = {
         countMultiplier = 4,
@@ -75,7 +75,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gate-4", "stone-wall-5", "production-science-pack" }
+        prerequisites = { "5d-gate-4", "5d-stone-wall-5", "production-science-pack" }
     },
     [6] = {
         countMultiplier = 5,
@@ -85,7 +85,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gate-5", "stone-wall-6" }
+        prerequisites = { "5d-gate-5", "5d-stone-wall-6" }
     },
     [7] = {
         countMultiplier = 6,
@@ -95,7 +95,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "gate-6", "stone-wall-7" }
+        prerequisites = { "5d-gate-6", "5d-stone-wall-7" }
     },
     [8] = {
         countMultiplier = 7,
@@ -106,7 +106,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gate-7", "stone-wall-8", "utility-science-pack" }
+        prerequisites = { "5d-gate-7", "5d-stone-wall-8", "utility-science-pack" }
     },
     [9] = {
         countMultiplier = 8,
@@ -117,7 +117,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gate-8", "stone-wall-9" }
+        prerequisites = { "5d-gate-8", "5d-stone-wall-9" }
     },
     [10] = {
         countMultiplier = 9,
@@ -128,7 +128,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "gate-9", "stone-wall-10" }
+        prerequisites = { "5d-gate-9", "5d-stone-wall-10" }
     }
 }
 

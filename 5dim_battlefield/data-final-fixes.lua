@@ -28,7 +28,7 @@ for _, dataEntry in ipairs({
     { name = "weapon-shooting-speed-4", modifier = 0.3 },
     { name = "weapon-shooting-speed-5", modifier = 0.3 },
     { name = "weapon-shooting-speed-6", modifier = 0.4 },
-    { name = "weapon-shooting-speed-7", modifier = 0.4 }
+    { name = "5d-weapon-shooting-speed-7", modifier = 0.4 }
 }) do
     add_tech_effect(dataEntry.name, {
         type = "gun-speed",

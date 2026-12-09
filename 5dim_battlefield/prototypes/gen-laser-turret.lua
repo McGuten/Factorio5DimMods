@@ -52,7 +52,7 @@ local tierConfig = {
 
 local techConfig = {
     [2] = {
-        techName = "laser-turret-2",
+        techName = "5d-laser-turret-2",
         countMultiplier = 1,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -63,7 +63,7 @@ local techConfig = {
         prerequisites = { "laser-turret" }
     },
     [3] = {
-        techName = "laser-turret-3",
+        techName = "5d-laser-turret-3",
         countMultiplier = 2,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -71,10 +71,10 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-2" }
+        prerequisites = { "5d-laser-turret-2" }
     },
     [4] = {
-        techName = "laser-turret-4",
+        techName = "5d-laser-turret-4",
         countMultiplier = 3,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -82,10 +82,10 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-3" }
+        prerequisites = { "5d-laser-turret-3" }
     },
     [5] = {
-        techName = "laser-turret-5",
+        techName = "5d-laser-turret-5",
         countMultiplier = 4,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -94,10 +94,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-4", "production-science-pack" }
+        prerequisites = { "5d-laser-turret-4", "production-science-pack" }
     },
     [6] = {
-        techName = "laser-turret-6",
+        techName = "5d-laser-turret-6",
         countMultiplier = 5,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -106,10 +106,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-5" }
+        prerequisites = { "5d-laser-turret-5" }
     },
     [7] = {
-        techName = "laser-turret-7",
+        techName = "5d-laser-turret-7",
         countMultiplier = 6,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -118,10 +118,10 @@ local techConfig = {
             { "chemical-science-pack", 1 },
             { "production-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-6" }
+        prerequisites = { "5d-laser-turret-6" }
     },
     [8] = {
-        techName = "laser-turret-8",
+        techName = "5d-laser-turret-8",
         countMultiplier = 7,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -131,10 +131,10 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-7", "utility-science-pack" }
+        prerequisites = { "5d-laser-turret-7", "utility-science-pack" }
     },
     [9] = {
-        techName = "laser-turret-9",
+        techName = "5d-laser-turret-9",
         countMultiplier = 8,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -144,10 +144,10 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-8" }
+        prerequisites = { "5d-laser-turret-8" }
     },
     [10] = {
-        techName = "laser-turret-10",
+        techName = "5d-laser-turret-10",
         countMultiplier = 9,
         basePacks = {
             { "automation-science-pack", 1 },
@@ -157,7 +157,7 @@ local techConfig = {
             { "production-science-pack", 1 },
             { "utility-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-9" }
+        prerequisites = { "5d-laser-turret-9" }
     }
 }
 

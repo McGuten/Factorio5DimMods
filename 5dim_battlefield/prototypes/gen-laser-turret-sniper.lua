@@ -61,7 +61,7 @@ local techConfig = {
             { "military-science-pack", 1 },
             { "chemical-science-pack", 1 }
         },
-        prerequisites = { "laser-turret-5" }
+        prerequisites = { "5d-laser-turret-5" }
     },
     [2] = {
         techName = "5d-laser-turret-sniper-2",

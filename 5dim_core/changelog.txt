@@ -8,6 +8,9 @@ Date: 2026-12-09
     - 5Dim research now has its own names, so it no longer clashes with other
       mods that use the same names, such as Bob's mods. Research you already
       did is kept.
+  Bugfixes:
+    - The game no longer fails to load with mods that remove a vanilla item or
+      turn it into something else, such as landmine thrower mods.
 ---------------------------------------------------------------------------------------------------
 Version: 2.1.8
 Date: 2026-12-09

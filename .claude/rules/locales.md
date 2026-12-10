@@ -62,6 +62,6 @@ pregunta antes de inventar una convencion.
 
 ## Traducciones externas
 
-Llegan por Crowdin o Pull Request usando `5dim_locale/locale/en.example/` como
+Llegan por Pull Request usando `5dim_locale/locale/en.example/` como
 plantilla. Si una traduccion parece vieja, se arregla antes el ingles y la
 plantilla que el resto de idiomas.

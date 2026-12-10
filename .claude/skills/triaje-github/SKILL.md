@@ -31,10 +31,6 @@ Etiquetas que existen en el repo: `bug`, `compatibility`, `enhancement`,
 `not a bug`, `duplicate`, `help wanted`. No se crean etiquetas nuevas sin
 preguntar.
 
-Los PR de Crowdin (`New Crowdin updates`) son traducciones automaticas: no se
-triagean como el resto; basta decir si traen conflicto con
-`5dim_locale` / `en.example` y si hay algo raro en el diff.
-
 ## Que es nuevo
 
 El estado vive en `.claude/github-triage.json` (no se versiona):

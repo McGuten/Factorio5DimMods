@@ -41,5 +41,7 @@ uno por version de cada mod.
    ensena el texto final completo, tal cual se enviara.
 
 5. **Envia solo con OK explicito** a ese texto exacto
-   (`mcp__discord__send_message`). Si el usuario cambia algo, vuelve a ensenar el
+   (`mcp__discord__send_message`). Si lleva `@everyone`, pasa
+   `mention_everyone: true`: sin el, el servidor envia las menciones desactivadas
+   y `@everyone` sale como texto sin avisar a nadie. Si el usuario cambia algo, vuelve a ensenar el
    texto final antes de enviar. Nunca envies un borrador que no haya visto.

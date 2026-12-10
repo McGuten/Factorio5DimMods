@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.10
+Date: 2026-12-10
+  Bugfixes:
+    - 5Dim's Space Age loads again without 5Dim's Mining, Automation or
+      Equipment. Its upgraded machines then use the vanilla mining drill, lab
+      or power armor in their recipes.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.9
 Date: 2026-12-09
   Info:

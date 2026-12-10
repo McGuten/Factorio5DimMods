@@ -21,8 +21,11 @@ local function copyTemplateIngredient(ingredient)
     }
 end
 
-local function buildMkFamilyName(vanillaName, prefix, tier)
-    if tier == 1 then
+-- ownerMod: modulo 5Dim que crea los Mk de esa familia, si no es Space Age.
+-- Sin ese modulo instalado no hay Mk que pedir y la receta usa la maquina
+-- vanilla (asi Space Age carga sin Mining, Automation o Equipment).
+local function buildMkFamilyName(vanillaName, prefix, tier, ownerMod)
+    if tier == 1 or (ownerMod and not mods[ownerMod]) then
         return vanillaName
     end
 
@@ -34,7 +37,7 @@ local function buildPowerArmorFamilyName(tier)
         return "power-armor"
     end
 
-    if tier == 2 then
+    if tier == 2 or not mods["5dim_equipment"] then
         return "power-armor-mk2"
     end
 
@@ -129,7 +132,7 @@ Templates.bigMiningDrill = buildUpgradeTemplates(
         return buildMkFamilyName("big-mining-drill", "5d-big-mining-drill-", tier)
     end,
     function(tier)
-        return buildMkFamilyName("electric-mining-drill", "5d-electric-mining-drill-", tier)
+        return buildMkFamilyName("electric-mining-drill", "5d-electric-mining-drill-", tier, "5dim_mining")
     end,
     {
         [1] = {
@@ -874,7 +877,7 @@ Templates.biolab = buildUpgradeTemplates(
         return buildMkFamilyName("biolab", "5d-biolab-", tier)
     end,
     function(tier)
-        return buildMkFamilyName("lab", "5d-lab-", tier)
+        return buildMkFamilyName("lab", "5d-lab-", tier, "5dim_automation")
     end,
     {
         [1] = {

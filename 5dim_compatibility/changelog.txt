@@ -1,4 +1,16 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.2
+Date: 2026-12-10
+  Changes:
+    - Krastorio 2 Spaced Out gets the same support as Krastorio 2.
+  Bugfixes:
+    - The game loads again with Space Exploration and 5Dim's Module.
+    - With Space Exploration or Krastorio 2, the higher tier furnaces, labs,
+      mining drills and beacons accept the same recipes and science packs as the
+      vanilla ones: Space Exploration's kiln recipes and rocket science pack, or
+      Krastorio 2's basic tech card.
+    - With Krastorio 2, underwater pipes from other mods can be placed again.
+---------------------------------------------------------------------------------------------------
 Version: 2.1.1
 Date: 2026-12-09
   Major Features:

@@ -22,12 +22,15 @@ if mods["aai-industry"] then
 end
 
 -- Krastorio 2 compatibility
-if mods["Krastorio2"] then
-    for _, pipe in pairs(data.raw["pipe"]) do
-        pipe.collision_mask = { layers = { item = true, object = true, water_tile = true } }
-    end
-    for _, pipe in pairs(data.raw["pipe-to-ground"]) do
-        pipe.collision_mask = { layers = { item = true, object = true, water_tile = true } }
+-- Solo las tuberias vanilla y las 5d: las de otros mods (las submarinas de
+-- underwater-pipes, por ejemplo) traen su propia colision y no se tocan.
+if mods["Krastorio2"] or mods["Krastorio2-spaced-out"] then
+    for _, pipeType in ipairs({ "pipe", "pipe-to-ground" }) do
+        for name, pipe in pairs(data.raw[pipeType]) do
+            if name == pipeType or string.sub(name, 1, 3) == "5d-" then
+                pipe.collision_mask = { layers = { item = true, object = true, water_tile = true } }
+            end
+        end
     end
 end
 

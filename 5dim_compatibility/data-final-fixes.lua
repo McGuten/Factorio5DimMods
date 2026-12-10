@@ -1,6 +1,11 @@
 -- Compatibility
 require("prototypes.compatible-mods")
 
+if mods["space-exploration"] or mods["Krastorio2"] or mods["Krastorio2-spaced-out"] then
+    -- Los tiers 5d heredan lo que SE / K2 anaden despues a la entidad base
+    require("prototypes.tier-sync")
+end
+
 if mods["Warehousing"] then
     -- Warehouse sort
     require("prototypes.sort-warehouse")

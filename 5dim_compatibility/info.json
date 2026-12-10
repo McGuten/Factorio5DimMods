@@ -1,6 +1,6 @@
 {
     "name": "5dim_compatibility",
-    "version": "2.1.1",
+    "version": "2.1.2",
     "factorio_version": "2.1",
     "title": "5Dim's mod - Compatibility",
     "author": "5Dim",
@@ -10,6 +10,7 @@
     "dependencies": [
         "5dim_core >= 2.1.9",
         "? Krastorio2",
+        "? Krastorio2-spaced-out",
         "? space-exploration",
         "? boblibrary",
         "? bobpower",

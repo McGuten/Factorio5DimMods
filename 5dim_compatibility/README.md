@@ -22,6 +22,7 @@ Keep mixed modpacks cleaner and easier to navigate.
 - Requires 5dim_core.
 - Works best when you also use supported third-party mods.
 - Needed if you play 5Dim together with Bob's mods. Without it, some 5Dim modules don't load next to Bob's Power or Bob's Logistics.
+- Recommended with Space Exploration or Krastorio 2 (including Krastorio 2 Spaced Out). It makes the higher 5Dim tiers of furnaces, assemblers, labs, mining drills and beacons accept the same recipes, science packs and placement rules those mods add to the vanilla machine.
 
 ## Notes
 
